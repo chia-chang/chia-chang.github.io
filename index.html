@@ -9,7 +9,7 @@
 <meta property="og:description" content="I turn data into decisions, not just dashboards.">
 <meta property="og:image" content="https://chia-chang.github.io/images/chia-polaroid.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght,SOFT@9..144,350..600,100&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Reenie+Beanie&family=IBM+Plex+Mono&family=Fraunces:opsz,wght,SOFT@9..144,350..600,100&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,9 +27,13 @@
       <div class="status">Looking for roles where data meets product</div>
       <div class="ctas"><a class="btn main" href="#work">See my work ↓</a><a class="btn" href="https://github.com/chia-chang">GitHub ↗</a></div>
     </div>
-    <div class="pwrap" aria-hidden="true">
-      <svg class="swash" viewBox="0 0 300 340"><path d="M34 300 C80 250 120 200 160 150 C150 200 140 240 128 290 C180 220 230 140 285 60" stroke="var(--hl)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"/></svg>
-      <img class="polaroid" src="images/chia-polaroid.jpg" alt="Chia smiling inside a blue ice cave in Iceland" width="720" height="860">
+    <div class="pwrap">
+      <svg class="swash" aria-hidden="true" viewBox="0 0 300 340"><path d="M34 300 C80 250 120 200 160 150 C150 200 140 240 128 290 C180 220 230 140 285 60" stroke="var(--hl)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"/></svg>
+      <button class="pb-pol" type="button" aria-pressed="false" aria-label="Flip the photo to read the back">
+        <span class="pb-in"><span class="pb-face"><img src="images/chia-polaroid.jpg" alt="Chia smiling inside a blue ice cave in Iceland" width="720" height="860"></span><span class="pb-face pb-back"></span></span>
+      </button>
+      <span class="pb-hint" aria-hidden="true">click me (again and again)</span>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
     </div>
     <svg class="doodle d1" viewBox="0 0 54 56" aria-hidden="true"><path d="M27 4 L30 20 L44 11 L34 26 L51 30 L34 34 L42 49 L29 38 L25 53 L22 38 L8 47 L17 33 L2 28 L18 24 L10 10 L24 19 Z"/></svg>
     <svg class="doodle d2" viewBox="0 0 70 42" aria-hidden="true"><path d="M3 19 L67 3 L31 39 L26 25 Z"/><path d="M26 25 L67 3"/><path d="M31 39 L35 28"/></svg>
@@ -72,5 +76,6 @@
 </div>
 <script src="content.js"></script>
 <script src="app.js"></script>
+<script src="polaroid.js"></script>
 </body>
 </html>
