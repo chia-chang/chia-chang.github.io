@@ -95,7 +95,7 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:
 .pbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:10px}
 .back{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
 .crumb{font-size:13px;color:var(--mute)}
-.doc{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 80px}
+.doc{max-width:940px;margin:0 auto;padding:0 max(5vw,16px) 80px}
 .picon{display:grid;place-items:center;width:72px;height:72px;border-radius:16px;background:var(--paper);color:var(--mute);margin:48px 0 18px}.picon svg{width:40px;height:40px}
 .doc h3.t{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
 .props{display:grid;gap:2px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:18px}
