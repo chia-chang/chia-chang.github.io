@@ -119,11 +119,14 @@ const back=btn.querySelector('.pb-back'),img=btn.querySelector('.pb-face img');l
 const fill=()=>{back.innerHTML=BACKS[i]()};
 fill();
 window.addEventListener('load',()=>FRONTS.slice(1).forEach(([src])=>{new Image().src=src}));
+// Swap the hidden side halfway through each flip, so the side you turn to is already the next one.
 btn.addEventListener('click',()=>{
   if(btn.classList.contains('pb-flip')){
     btn.classList.remove('pb-flip');btn.setAttribute('aria-pressed','false');
-    i=(i+1)%BACKS.length;f=(f+1)%FRONTS.length;
-    setTimeout(()=>{fill();img.src=FRONTS[f][0];img.alt=FRONTS[f][1]},350)
-  }else{btn.classList.add('pb-flip');btn.setAttribute('aria-pressed','true')}
+    setTimeout(()=>{i=(i+1)%BACKS.length;fill()},350)
+  }else{
+    btn.classList.add('pb-flip');btn.setAttribute('aria-pressed','true');
+    setTimeout(()=>{f=(f+1)%FRONTS.length;img.src=FRONTS[f][0];img.alt=FRONTS[f][1]},350)
+  }
 });
 })();
