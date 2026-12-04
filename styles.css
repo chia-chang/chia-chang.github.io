@@ -219,3 +219,6 @@ body.open main,body.open footer{display:none}
 @media(prefers-reduced-motion:reduce){.pb-in{transition:none}}
 
 @media(max-width:600px){.whead .jump{margin-top:4px}.jump a:first-child{display:none}}
+/* horizontal photo-strip gallery (Peeko side quest) */
+.strip-wrap{margin:18px 0 16px}.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 6px 20px;scrollbar-width:thin}.strip a{flex:none;scroll-snap-align:start;transition:transform .25s}.strip a:nth-child(odd){transform:rotate(-1.5deg)}.strip a:nth-child(even){transform:rotate(1.5deg)}.strip a:hover{transform:rotate(0) translateY(-3px)}.strip img{display:block;height:440px;width:auto;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.12)}.strip-wrap figcaption{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.strip img{height:340px}}
