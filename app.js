@@ -13,15 +13,11 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tg=([n,c])=>`<span class="tag ${c}">${esc(n)}</span>`;
 
-$("#jump").innerHTML=GROUPS.map(([k,n],i)=>`<a href="#g-${k}" data-k="${k}"${i?"":' class="on"'}>${n}</a>`).join("");
-$("#groups").innerHTML=GROUPS.map(([k,n,sub])=>{const items=P.filter(p=>p.g===k);return `<div class="group" id="g-${k}"><p class="gsub">${sub}</p><div class="grid${items.length===1?" solo":""}">${items.map(p=>`<button class="card" data-id="${p.id}" data-g="${p.g}"><div class="body"><span class="ico">${svg(p.ic,"")}</span><h3><span>${esc(p.t)}</span></h3><div class="impact">${esc(p.imp)}</div><p>${esc(p.sum)}</p><div class="tags">${p.hi.slice(0,3).map(tg).join("")}</div><span class="more">Open →</span></div></button>`).join("")}</div></div>`}).join("");
+$("#jump").innerHTML=GROUPS.map(([k,n])=>`<a href="#g-${k}" data-k="${k}">${n} ↓</a>`).join("");
+$("#groups").innerHTML=GROUPS.map(([k,n,sub])=>{const items=P.filter(p=>p.g===k);return `<div class="group" id="g-${k}"><div class="ghead"><h3>${n}</h3></div><p class="gsub">${sub}</p><div class="grid${items.length===1?" solo":""}">${items.map(p=>`<button class="card" data-id="${p.id}" data-g="${p.g}"><div class="body"><span class="ico">${svg(p.ic,"")}</span><h3><span>${esc(p.t)}</span></h3><div class="impact">${esc(p.imp)}</div><p>${esc(p.sum)}</p><div class="tags">${p.hi.slice(0,3).map(tg).join("")}</div><span class="more">Open →</span></div></button>`).join("")}</div></div>`}).join("");
 
-/* the pills are tabs: show one group at a time */
-const tabs=[...document.querySelectorAll("#jump a")],groups=[...document.querySelectorAll(".group")];
-const showGroup=k=>{groups.forEach(g=>g.classList.toggle("show",g.id==="g-"+k));tabs.forEach(a=>{const on=a.dataset.k===k;a.classList.toggle("on",on);a.setAttribute("aria-pressed",on)})};
-$("#jump").insertAdjacentHTML("beforeend",`<span class="tabnote" aria-hidden="true"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M32 14C24 19 12 18 4 9"/><path d="M4 9l1 7M4 9l7 0"/></svg>click me too!</span>`);
-tabs.forEach((a,i)=>a.addEventListener("click",e=>{e.preventDefault();showGroup(a.dataset.k);if(i)$(".tabnote").classList.add("gone")}));
-showGroup(GROUPS[0][0]);
+/* small jump buttons scroll to each group (keeps the URL clean for the #/id router) */
+document.querySelectorAll("#jump a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#g-"+a.dataset.k).scrollIntoView({behavior:"smooth"})}));
 
 let last=null;
 function pageHTML(p){
