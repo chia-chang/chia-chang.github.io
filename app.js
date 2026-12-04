@@ -14,12 +14,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const tg=([n,c])=>`<span class="tag ${c}">${esc(n)}</span>`;
 
 $("#jump").innerHTML=GROUPS.map(([k,n],i)=>`<a href="#g-${k}" data-k="${k}"${i?"":' class="on"'}>${n}</a>`).join("");
-$("#groups").innerHTML=GROUPS.map(([k,n,sub])=>{const items=P.filter(p=>p.g===k);return `<div class="group" id="g-${k}"><div class="ghead"><h3>${n}</h3><span class="count">${items.length} project${items.length===1?"":"s"}</span></div><p class="gsub">${sub}</p><div class="grid${items.length===1?" solo":""}">${items.map(p=>`<button class="card" data-id="${p.id}" data-g="${p.g}"><div class="body"><span class="ico">${svg(p.ic,"")}</span><h3><span>${esc(p.t)}</span></h3><div class="impact">${esc(p.imp)}</div><p>${esc(p.sum)}</p><div class="tags">${p.hi.slice(0,3).map(tg).join("")}</div><span class="more">Open →</span></div></button>`).join("")}</div></div>`}).join("");
+$("#groups").innerHTML=GROUPS.map(([k,n,sub])=>{const items=P.filter(p=>p.g===k);return `<div class="group" id="g-${k}"><p class="gsub">${sub} <b>· ${items.length} project${items.length===1?"":"s"}</b></p><div class="grid${items.length===1?" solo":""}">${items.map(p=>`<button class="card" data-id="${p.id}" data-g="${p.g}"><div class="body"><span class="ico">${svg(p.ic,"")}</span><h3><span>${esc(p.t)}</span></h3><div class="impact">${esc(p.imp)}</div><p>${esc(p.sum)}</p><div class="tags">${p.hi.slice(0,3).map(tg).join("")}</div><span class="more">Open →</span></div></button>`).join("")}</div></div>`}).join("");
 
-/* highlight the jump link for the section in view */
-const links=[...document.querySelectorAll("#jump a")];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.dataset.k===e.target.id.slice(2)))})},{rootMargin:"-40% 0px -55% 0px"});
-document.querySelectorAll(".group").forEach(g=>io.observe(g));
+/* the pills are tabs: show one group at a time */
+const tabs=[...document.querySelectorAll("#jump a")],groups=[...document.querySelectorAll(".group")];
+const showGroup=k=>{groups.forEach(g=>g.classList.toggle("show",g.id==="g-"+k));tabs.forEach(a=>{const on=a.dataset.k===k;a.classList.toggle("on",on);a.setAttribute("aria-pressed",on)})};
+tabs.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showGroup(a.dataset.k)}));
+showGroup(GROUPS[0][0]);
 
 let last=null;
 function pageHTML(p){

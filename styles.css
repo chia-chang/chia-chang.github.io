@@ -65,14 +65,14 @@ section{padding:clamp(36px,5vw,64px) 0}
 .selhead{display:flex;align-items:center;gap:10px;font-family:"Fraunces",Georgia,serif;font-size:18px;margin:0 0 6px}
 h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.015em;font-weight:400}
 .lede{color:var(--mute);margin:0 0 18px;max-width:64ch}
-.jump{position:sticky;top:72px;z-index:10;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:6px 0 0}
 .jump a{flex:none;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
 .jump a.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.group{padding-top:30px}
+.group{display:none}.group.show{display:block}
 .ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .ghead h3{margin:0;font-size:26px;font-weight:450}
 .count{font-size:13px;color:var(--mute)}
-.gsub{margin:0 0 16px;font-size:15px;color:var(--mute)}
+.gsub{margin:12px 0 18px;font-size:15px;color:var(--mute)}.gsub b{font-weight:500;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.08)}
