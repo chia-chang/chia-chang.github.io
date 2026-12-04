@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
 | `index.html` | Hero, About and contact text | Changing your intro, bio or values |
 | `styles.css` | Colours, fonts, spacing | Changing the look |
 | `app.js` | Turns `content.js` into cards and pages | Rarely |
-| `polaroid.js` | The backs of the hero polaroid (click to flip; they show in order) | Changing what's written on the back |
+| `polaroid.js` | The hero polaroid: front photos (`FRONTS`) and backs (`BACKS`), shown in order as you click | Changing the photos or what's written on the back |
 | `images/` | Photo and screenshots | Adding images |
 
 ## Common edits

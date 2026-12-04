@@ -104,12 +104,26 @@ function puzzleHTML(){
 }
 
 const BACKS=[mapSVG,rankHTML,filmHTML,puzzleHTML,plotSVG];
+// Front photos, shown in this order. Each click that turns the card back to the front moves to the next one.
+const FRONTS=[
+  ['images/chia-polaroid.jpg','Chia smiling inside a blue ice cave in Iceland'],
+  ['images/polaroids/polaroid-2.jpg','Chia leaning on a white panelled wall, smiling'],
+  ['images/polaroids/polaroid-4.jpg','Chia in sunglasses on a palm-lined path in San Francisco'],
+  ['images/polaroids/polaroid-6.jpg','Selfie of Chia with the neighbour\'s cat'],
+  ['images/polaroids/polaroid-3.jpg','Chia kicking up a leg in front of Hallgrímskirkja in Reykjavík'],
+  ['images/polaroids/polaroid-1.jpg','Chia in a black jacket in front of a glass door'],
+  ['images/polaroids/polaroid-5.jpg','Chia in a life jacket on a sailing dock']
+];
 const btn=document.querySelector('.pb-pol');if(!btn)return;
-const back=btn.querySelector('.pb-back');let i=0;
+const back=btn.querySelector('.pb-back'),img=btn.querySelector('.pb-face img');let i=0,f=0;
 const fill=()=>{back.innerHTML=BACKS[i]()};
 fill();
+window.addEventListener('load',()=>FRONTS.slice(1).forEach(([src])=>{new Image().src=src}));
 btn.addEventListener('click',()=>{
-  if(btn.classList.contains('pb-flip')){btn.classList.remove('pb-flip');btn.setAttribute('aria-pressed','false');i=(i+1)%BACKS.length;setTimeout(fill,400)}
-  else{btn.classList.add('pb-flip');btn.setAttribute('aria-pressed','true')}
+  if(btn.classList.contains('pb-flip')){
+    btn.classList.remove('pb-flip');btn.setAttribute('aria-pressed','false');
+    i=(i+1)%BACKS.length;f=(f+1)%FRONTS.length;
+    setTimeout(()=>{fill();img.src=FRONTS[f][0];img.alt=FRONTS[f][1]},350)
+  }else{btn.classList.add('pb-flip');btn.setAttribute('aria-pressed','true')}
 });
 })();
