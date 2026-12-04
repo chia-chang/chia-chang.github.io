@@ -107,7 +107,6 @@ const BACKS=[mapSVG,rankHTML,filmHTML,puzzleHTML,plotSVG];
 // Front photos, shown in this order. Each click that turns the card back to the front moves to the next one.
 const FRONTS=[
   ['images/chia-polaroid.jpg','Chia smiling inside a blue ice cave in Iceland'],
-  ['images/polaroids/polaroid-2.jpg','Chia leaning on a white panelled wall, smiling'],
   ['images/polaroids/polaroid-4.jpg','Chia in sunglasses on a palm-lined path in San Francisco'],
   ['images/polaroids/polaroid-6.jpg','Selfie of Chia with the neighbour\'s cat'],
   ['images/polaroids/polaroid-3.jpg','Chia kicking up a leg in front of Hallgrímskirkja in Reykjavík'],
