@@ -238,3 +238,5 @@ body.open main,body.open footer{display:none}
 .pb-hint{font-family:"Nanum Pen Script",cursive;font-size:22px}
 /* polaroid back layout: content block sits in the space under the tape; charts and their titles centred */
 .pb-back>:last-child{margin-top:3.5cqw;margin-bottom:auto}.pb-back>.pb-tape+*{margin-top:auto!important}.pb-back>.pb-tape+*:last-child{margin-bottom:auto}.pb-back{padding-bottom:9%}.pb-back svg{margin-left:auto;margin-right:auto}.pb-top:has(+svg){text-align:center!important}
+
+#about .madein{grid-column:1/-1;margin:0 0 14px}.about{row-gap:0}.values{align-content:start;gap:22px;padding-top:4px}
