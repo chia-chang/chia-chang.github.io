@@ -350,3 +350,29 @@ body.open main,body.open footer{display:none}
 .ptree .pbr{padding-top:14px}
 .ptree .pbr:before{display:block;content:"";position:absolute;top:0;left:calc(50% - .5px);height:15px;border-left:1.6px solid var(--hand)}
 .ptree .pcol.l>.pyn{right:calc(50% + 8px);top:12px}.ptree .pcol.r>.pyn{left:calc(50% + 9px);top:12px}
+
+/* Ecommerce: asked vs needed + small bar charts */
+.asks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:18px 0 6px}
+.ask{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,#fff)}
+.ask-t{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mute);text-transform:uppercase}
+.ask p{margin:6px 0 0!important;font-size:14px;line-height:1.45}
+.ask .hand{font-size:19px;color:var(--hand);margin-right:2px}
+.ask-q{color:var(--mute)}
+.ask-n{font-weight:500}
+.bars{margin:14px 0 18px;max-width:520px}
+.bars-t{margin:0 0 6px!important;font-size:21px;color:var(--hand)}
+.bar{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.bar-l{color:var(--mute)}.bar.hl .bar-l{color:var(--ink);font-weight:500}
+.bar-track{position:relative;height:16px}
+.bar-track i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#e6e4dc}
+.bar.hl .bar-track i{background:var(--hl)}
+.bar-track em{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--hand)}
+.bar-v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.bars-ref{display:flex;align-items:center;gap:6px;margin:4px 0 0!important;font-size:12.5px;color:var(--mute)}
+.bars-ref em{display:inline-block;height:12px;border-left:1.5px dashed var(--hand)}
+@media(max-width:600px){.bar{grid-template-columns:96px 1fr 46px;gap:6px;font-size:13px}}
+.asks{display:block;margin:18px 0 6px;border-top:1px solid var(--line)}
+.ask{display:grid;grid-template-columns:150px 1fr 1.2fr;gap:4px 18px;align-items:baseline;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0}
+.ask p{margin:0!important}
+.ask .hand{display:block;font-size:18px;line-height:1}
+@media(max-width:600px){.ask{grid-template-columns:1fr}}
