@@ -419,3 +419,9 @@ body.open main,body.open footer{display:none}
 .cp-note{margin:10px 0 0!important;font-size:12.5px;color:var(--mute)}
 .cp-after li{align-items:center}
 @media(max-width:600px){.cpath{grid-template-columns:1fr}.cp-themes{max-width:none}}
+
+/* Scratch Jr: badge sheet beside the three tiers */
+.pts-top.withimg{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:center;margin:0 0 18px}
+.pts-top.withimg .fig{margin:0}
+.pts-top.withimg .pts-tiers{grid-template-columns:1fr;gap:14px;margin:0}
+@media(max-width:600px){.pts-top.withimg{grid-template-columns:1fr;gap:12px}}
