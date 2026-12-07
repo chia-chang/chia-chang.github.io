@@ -295,3 +295,31 @@ body.open main,body.open footer{display:none}
 .tl-add .hand{font-size:22px;color:var(--hand);margin-right:4px}
 .tl-tag{font-size:13.5px;padding:4px 11px;border-radius:999px;background:#f4f6c4;color:var(--ink)}
 .fig.sm:has(img[src*="nta/final-50d"]){max-width:560px}
+
+/* Pricing: decision tree + worked example */
+.ptree{margin:16px 0 10px;text-align:center}
+.pq{display:inline-block;border:1.5px solid var(--ink);border-radius:12px;padding:10px 16px;background:#fbfbe6;font-family:Fraunces,serif;font-weight:600;font-size:15.5px}
+.pq.sm{font-size:14.5px;margin-top:4px}
+.pbr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;position:relative}
+.pcol{display:flex;flex-direction:column;align-items:center;position:relative;padding-top:30px}
+.pcol:before{content:"";position:absolute;top:0;left:50%;height:26px;border-left:1.5px solid var(--hand)}
+.pyn{position:absolute;top:2px;left:calc(50% + 8px);font-size:20px;color:var(--hand);line-height:1}
+.pres{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card,#fff);max-width:260px}
+.pres b{display:block;font-size:14.5px;font-weight:600}
+.pres span{display:block;font-size:13px;color:var(--mute)}
+.pres span:empty{display:none}
+.pex{margin:22px 0 6px;max-width:520px}
+.pex-h .hand{font-size:22px;color:var(--hand)}
+.pex table{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.pex td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.pex td:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600;text-align:right;width:70px}
+.pex td:nth-child(3){color:var(--mute);font-size:13px}
+.pex tr.off td:nth-child(2){text-decoration:line-through;color:var(--mute);font-weight:400}
+.pex tr.win td:nth-child(2){background:var(--hl)}
+.pex-r{margin-top:8px;font-size:15px}.pex-r b{font-family:Fraunces,serif;font-size:18px}
+@media(max-width:600px){.pbr{gap:8px}.pres{padding:8px 10px}.pq{font-size:14px}}
+.pq{border:1.5px dashed var(--mute);background:none}
+.pcol{min-width:0}.pres{max-width:100%;box-sizing:border-box}
+.pex tr.win td:nth-child(2){background:linear-gradient(transparent 20%,var(--hl) 20%,var(--hl) 80%,transparent 80%)}
+@media(max-width:600px){.pres b{font-size:13.5px}.pres span{font-size:12px}}
+@media(max-width:600px){.pres{padding:8px 6px}.pres span{overflow-wrap:anywhere}}
