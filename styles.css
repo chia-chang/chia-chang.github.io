@@ -442,7 +442,13 @@ body.open main,body.open footer{display:none}
 @media(prefers-reduced-motion:reduce){.pb-i img{transition:none}}
 @media(max-width:600px){.pb-row{grid-template-columns:1fr;gap:8px}.pb-i{gap:2px}.pb-i img{width:36px;height:36px}}
 
-/* wizard levels: stars under the three wand badges */
-.pb-b{position:relative;display:inline-block}
-.pb-b[data-st]:after{content:attr(data-st);position:absolute;left:0;right:0;bottom:-7px;text-align:center;font-size:10px;line-height:1;letter-spacing:-1px;color:#d9a400;text-shadow:0 0 2px #fff,0 0 2px #fff}
-.lvnum .pb-b[data-lv]:after{content:attr(data-lv);left:auto;right:-2px;bottom:-2px;width:17px;height:17px;line-height:17px;border-radius:50%;background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:0;text-shadow:none}
+
+/* badges with names: tier text on top, labelled badges below */
+.pb-row{grid-template-columns:1fr;gap:8px;padding:12px 0}
+.pb-t em{display:inline;margin:0 0 0 8px;color:var(--mute);font-size:13px}
+.pb-i{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.pb-b{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pb-b img{width:58px;height:58px}
+.pb-b small{font-size:11.5px;line-height:1.2;color:#55575a;margin-top:2px}
+.pb-b:hover img{transform:scale(1.15) rotate(-6deg)}
+@media(max-width:600px){.pb-t em{display:block;margin:3px 0 0}.pb-i{grid-template-columns:repeat(5,1fr);row-gap:8px}.pb-b img{width:46px;height:46px}.pb-b small{font-size:10.5px}}
