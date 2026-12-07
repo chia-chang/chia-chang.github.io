@@ -231,12 +231,31 @@ body.open main,body.open footer{display:none}
 /* handwriting unified (12-07): Nanum Pen Script, level, ballpoint ink; logo keeps Caveat */
 .hand:not(.logo),.madein{font-family:"Nanum Pen Script",cursive}
 .aside{font-size:32.5px;transform:none}
-.madein{font-size:35px;color:#34405a}
+.madein{font-size:35px;color:var(--hand)}
 .lensseg .hand{font-size:27.5px}
-.pb-pol{--pb-hand:"Nanum Pen Script";--pb-hs:1.05;--pb-ink:#34405a}
+.pb-pol{--pb-hand:"Nanum Pen Script";--pb-hs:1.05;--pb-ink:var(--hand)}
 .pb-top,.pb-hw,.pb-list,.pb-hint{transform:none}
 .pb-hint{font-family:"Nanum Pen Script",cursive;font-size:22px}
 /* polaroid back layout: content block sits in the space under the tape; charts and their titles centred */
 .pb-back>:last-child{margin-top:3.5cqw;margin-bottom:auto}.pb-back>.pb-tape+*{margin-top:auto!important}.pb-back>.pb-tape+*:last-child{margin-bottom:auto}.pb-back{padding-bottom:9%}.pb-back svg{margin-left:auto;margin-right:auto}.pb-top:has(+svg){text-align:center!important}
 
 #about .madein{grid-column:1/-1;margin:0 0 14px}.about{row-gap:0}.values{align-content:start;gap:22px;padding-top:4px}
+
+/* hand arrows + unified buttons: filled = main action, ink outline + yellow hover = everything else */
+.harrow{width:34px;height:26px;fill:none;stroke:var(--hand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:4px;margin-right:4px}
+.pb-hint{color:var(--hand)}
+.jump{gap:8px}
+.jump a{font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--ink);color:var(--ink)}
+.jump a:hover{background:var(--hl);border-color:var(--ink)}
+.nexthint{display:flex;align-items:flex-start;gap:4px;margin:40px 0 0 6px}
+.nexthint .hand{font-size:27.5px;color:var(--hand);line-height:1}
+.nexthint svg{width:34px;height:26px;margin-top:8px;fill:none;stroke:var(--hand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nexthint+.nextcard{margin-top:10px;border:1.5px solid var(--ink)}
+.nextcard:hover{background:#fdfde8}
+.btn:not(.main),.back{border:1.5px solid var(--ink);transition:transform .2s,background .2s}
+.btn:not(.main):hover,.back:hover{background:var(--hl);transform:translateY(-1px)}
+.btn.main{transition:transform .2s}
+.btn.main:hover{transform:translateY(-1px)}
+.jump a:hover{transform:translateY(-1px)}
+@media(max-width:600px){.nexthint .hand{font-size:21px}}
+:root{--hand:#4b4d50}
