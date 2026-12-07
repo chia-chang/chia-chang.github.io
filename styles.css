@@ -390,3 +390,31 @@ body.open main,body.open footer{display:none}
 .cp-after li span{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.cpath{grid-template-columns:1fr}.cp-ar{transform:rotate(90deg);margin:0 auto}.cp-after li{margin-left:calc(var(--i) * 8px)}}
 @media(max-width:600px){.cp-ar{margin:14px auto 0}}
+
+/* Scratch Jr: badges + points */
+.pts{margin:6px 0 18px}
+.pts-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.pt-tier{border-top:4px solid var(--c);padding:8px 2px 0}
+.pt-tier b{font-family:Fraunces,serif;font-weight:600;font-size:15.5px;margin-right:6px}
+.pt-tier span{font-size:13px;color:var(--mute)}
+.pt-tier em{display:block;font-style:normal;font-size:13.5px;margin-top:3px}
+.pts-flow{display:grid;grid-template-columns:1fr 40px 1.3fr;align-items:center;gap:10px}
+.pts-flow .hand{margin:0 0 6px!important;font-size:21px;color:var(--hand)}
+.pts-flow ul{list-style:none;margin:0;padding:0}
+.pts-flow li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pts-flow li:last-child{border-bottom:0}
+.pts-flow div:first-child li{justify-content:space-between}
+.pts-flow li b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pts-flow div:last-child li b{background:var(--hl);padding:0 6px;border-radius:4px}
+@media(max-width:600px){.pts-tiers{grid-template-columns:1fr;gap:8px}.pts-flow{grid-template-columns:1fr}.pts-flow .cp-ar{transform:rotate(90deg);margin:6px auto 0}}
+
+/* before: a jumbled pile, not a tidy list */
+.cp-themes{gap:6px 4px;max-width:300px}
+.cp-themes span:nth-child(1){transform:rotate(-6deg) translate(4px,2px)}
+.cp-themes span:nth-child(2){transform:rotate(5deg) translate(-6px,10px)}
+.cp-themes span:nth-child(3){transform:rotate(3deg) translate(-10px,-4px)}
+.cp-themes span:nth-child(4){transform:rotate(-4deg) translate(8px,-2px)}
+.cp-themes span:nth-child(5){transform:rotate(7deg) translate(-4px,4px)}
+.cp-themes span:nth-child(6){transform:rotate(-2deg) translate(12px,-6px)}
+.cp-themes .ghost{height:30px;background:#ecebe5;opacity:.55}
+.cp-themes .ghost:nth-child(2){width:64px}.cp-themes .ghost:nth-child(4){width:92px}.cp-themes .ghost:nth-child(5){width:48px}.cp-themes .ghost:nth-child(6){width:78px}
