@@ -533,3 +533,4 @@ body.open main,body.open footer{display:none}
 .pf:before{background:color-mix(in srgb,var(--c) 42%,#fbfaf5)}
 .pf-m{overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 55%,#fff)}
 .pm-pick svg path{opacity:.85}
+.meta .ico-links{display:flex;gap:7px;margin:2px 0 0}

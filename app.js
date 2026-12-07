@@ -73,7 +73,7 @@ function pageHTML(p){
   <div class="meta">
     ${p.type.length?`<div><span>Type</span>${p.type.map(esc).join(" · ")}</div>`:""}
     ${p.lang.length?`<div><span>Tools</span>${p.lang.map(esc).join(" · ")}</div>`:""}
-    ${p.gh||p.web?`<div><span>Links</span><div class="lk-row">${[p.gh?`<a href="${p.gh}">GitHub ↗</a>`:"",p.web?`<a href="${p.web}">Website ↗</a>`:""].filter(Boolean).join(" · ")}${p.more?`<span class="ico-links">${p.more.map(([l,u,ic])=>`<a class="ico" href="${u}" target="_blank" rel="noopener" title="${esc(l)}" aria-label="${esc(l)}">${ICO[ic]||""}</a>`).join("")}</span>`:""}</div></div>`:""}
+    ${p.gh||p.web?`<div><span>Links</span><div class="lk-row">${[p.gh?`<a href="${p.gh}">GitHub ↗</a>`:"",p.web?`<a href="${p.web}">Website ↗</a>`:""].filter(Boolean).join(" · ")}</div></div>`:""}${p.more?`<div><span>Find us on</span><div class="ico-links">${p.more.map(([l,u,ic])=>`<a class="ico" href="${u}" target="_blank" rel="noopener" title="${esc(l)}" aria-label="${esc(l)}">${ICO[ic]||""}</a>`).join("")}</div></div>`:""}
   </div>
   ${content}
   ${next}<div class="ctas">${links}<button class="btn" data-back><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> All projects</button></div>`;
