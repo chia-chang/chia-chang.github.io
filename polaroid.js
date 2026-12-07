@@ -86,21 +86,21 @@ function piece(x,y,s,sides,fill){
   };
   const [t,r,b,l]=sides;
   const d=`M${x} ${y}`+edge(x,y,x+s,y,t,0,-1)+edge(x+s,y,x+s,y+s,r,1,0)+edge(x+s,y+s,x,y+s,b,0,1)+edge(x,y+s,x,y,l,-1,0)+'Z';
-  const rot=((x*7+y*13)%21)-10,cx=x+s/2,cy=y+s/2;
+  const rot=0,cx=x+s/2,cy=y+s/2;
   const hl=fill!=='none'?`<path d="${d}" fill="${fill}" transform="translate(1.6 1.4)"/>`:'';
   return `<g transform="rotate(${rot} ${cx} ${cy})">${hl}<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" filter="url(#rough)"/></g>`;
 }
 function puzzleHTML(){
   const cols=[
-    [[0,1,-1,0],[0,0,1,-1],[1,0,0,-1]],
-    [[0,1,-1,1],[-1,0,1,1],[1,-1,0,1],[0,-1,1,-1]],
-    [[1,-1,1,-1],[-1,1,-1,1],[1,1,-1,-1],[-1,-1,1,1]],
+    [[0,1,-1,0],[0,-1,1,0],[0,0,1,-1]],
+    [[0,1,-1,1],[0,-1,1,-1],[0,1,1,-1]],
+    [[1,-1,1,-1],[-1,1,-1,1],[1,1,-1,-1]],
     [[1,1,1,1],[1,1,1,1]],
   ];
   
   let g='';
   const labs=[['corners'],['edges'],['2 in','2 out'],['all out']];
-  cols.forEach((c,i)=>{const x=14+i*40;labs[i].forEach((l,m)=>{g+=`<text x="${x+7.5}" y="${(labs[i].length>1?2:10)+m*10}" font-size="11" text-anchor="middle" fill="${MUTE}">${l}</text>`});c.forEach((sd,j)=>{g+=piece(x+((i*5+j*3)%5)-2,28+j*23,15,sd,'none')})});
+  cols.forEach((c,i)=>{const x=14+i*40;labs[i].forEach((l,m)=>{g+=`<text x="${x+7.5}" y="${(labs[i].length>1?2:10)+m*10}" font-size="11" text-anchor="middle" fill="${MUTE}">${l}</text>`});c.forEach((sd,j)=>{g+=piece(x,28+j*30,16,sd,'none')})});
   return `<div class="pb-tape"><b>GROUP BY</b> shape;</div>
   <div class="pb-top" style="text-align:left">how I do puzzles:</div>
   <svg viewBox="0 -10 170 128" aria-hidden="true">${g}</svg>
