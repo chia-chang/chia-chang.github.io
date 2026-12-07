@@ -323,3 +323,15 @@ body.open main,body.open footer{display:none}
 .pex tr.win td:nth-child(2){background:linear-gradient(transparent 20%,var(--hl) 20%,var(--hl) 80%,transparent 80%)}
 @media(max-width:600px){.pres b{font-size:13.5px}.pres span{font-size:12px}}
 @media(max-width:600px){.pres{padding:8px 6px}.pres span{overflow-wrap:anywhere}}
+/* decision tree connectors: stem from question, crossbar, drop to each branch */
+.ptree .pbr{gap:0;margin-top:0;padding-top:16px}
+.ptree .pbr:before{content:"";position:absolute;top:0;left:50%;height:16px;border-left:1.5px solid var(--hand)}
+.ptree .pbr:after{content:"";position:absolute;top:16px;left:25%;right:25%;border-top:1.5px solid var(--hand)}
+.ptree .pcol{padding:30px 7px 0}
+.ptree .pcol:before{top:0;height:30px}
+.ptree .pyn{top:5px}
+.ptree .pq.sm{margin-top:0}
+@media(max-width:600px){
+.ptree>.pbr{grid-template-columns:2fr 3fr}.ptree>.pbr:after{left:20%;right:30%}
+.ptree .pcol{padding:30px 3px 0}.ptree .pres{padding:8px 6px}.ptree .pres b{font-size:13px}.ptree .pres span{font-size:11.5px;overflow-wrap:break-word}
+.ptree .pq{padding:8px 10px}}
