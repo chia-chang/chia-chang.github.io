@@ -36,7 +36,7 @@ function pageHTML(p){
   const content=B?`${B.lead?`<p class="lead">${esc(B.lead)}</p>`:""}${B.kv?`<div class="kv">${B.kv.map(([k,v])=>`<div><span>${esc(k)}</span>${esc(v)}</div>`).join("")}</div>`:""}${B.secs.map(([h,arr])=>`<div class="callout">${h?`<h4>${esc(h)}</h4>`:""}${blocks(arr)}</div>`).join("")}`:`<p class="ph">${p.id==="photo"?"Add this project's description and links.":"This page has only properties in Notion so far. The write-up (problem, what you did, result) would go here."}</p>`;
   return `<span class="picon" data-g="${p.g}">${svg(p.ic,"")}</span>
   <h3 class="t" id="pt">${esc(p.t)}</h3>
-  ${pair?`<div class="lensseg"><small>Two-part case study</small><div class="segs">${[["data","Technical side"],["product","Product side"]].map(([g,l])=>g===p.g?`<span class="seg on" aria-current="page">${l}</span>`:`<button class="seg" data-go="${pair.id}">${l} <span aria-hidden="true">→</span></button>`).join("")}</div></div>`:""}
+  ${pair?`<div class="lensseg"><span class="hand">same project, two perspectives:</span><div class="segs">${[["data","Data perspective"],["product","Product perspective"]].map(([g,l])=>g===p.g?`<span class="seg on" aria-current="page">${l}</span>`:`<button class="seg" data-go="${pair.id}">${l}</button>`).join("")}</div></div>`:""}
   <p class="sub">${esc(p.sum)}</p>
   <div class="tags hl">${p.hi.map(tg).join("")}</div>
   <div class="meta">
