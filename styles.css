@@ -335,3 +335,15 @@ body.open main,body.open footer{display:none}
 .ptree>.pbr{grid-template-columns:2fr 3fr}.ptree>.pbr:after{left:20%;right:30%}
 .ptree .pcol{padding:30px 3px 0}.ptree .pres{padding:8px 6px}.ptree .pres b{font-size:13px}.ptree .pres span{font-size:11.5px;overflow-wrap:break-word}
 .ptree .pq{padding:8px 10px}}
+
+/* decision tree: hand-drawn curved connectors instead of straight lines */
+.ptree .pbr:before,.ptree .pbr:after,.ptree .pcol:before{display:none}
+.ptree .pbr{padding-top:4px}
+.ptree .pcol{padding-top:40px}
+.pcon{position:absolute;top:0;height:32px;width:100%;left:0;overflow:visible;fill:none}
+.pcon path{stroke:var(--hand);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.parr{position:absolute;top:27px;left:calc(50% - 6px);width:12px;height:8px;fill:none;stroke:var(--hand);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ptree .pcol.l .pyn{left:auto;right:calc(25% - 4px);top:2px}
+.ptree .pcol.r .pyn{left:calc(25% - 10px);top:2px}
+.ptree .pcol.l .pyn{right:calc(50% + 10px);left:auto;top:16px}.ptree .pcol.r .pyn{left:calc(50% + 12px);right:auto;top:16px}
+.ptree .pcol.l>.pyn{right:calc(50% + 10px);left:auto}.ptree .pcol.r>.pyn{left:calc(50% + 12px);right:auto}

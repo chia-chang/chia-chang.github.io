@@ -39,14 +39,15 @@ function pageHTML(p){
   };
   const tl=t=>`<div class="tl"><div class="tl-row">${t.steps.map(([k,ttl,when,note])=>`<div class="tl-s"><svg viewBox="0 0 90 62" aria-hidden="true">${SK[k]}</svg><b>${esc(ttl)}</b>${when?`<span class="tl-when">${esc(when)}</span>`:""}<p>${esc(note)}</p></div>`).join("")}</div>${t.added?`<div class="tl-add"><span class="hand">${esc(t.added[0])}</span>${t.added[1].map(x=>`<span class="tl-tag">${esc(x)}</span>`).join("")}</div>`:""}<div class="tl-feed"><span class="hand">${esc(t.feed[0])}</span><i></i><span>${esc(t.feed[1])}</span></div>${t.cap?`<p class="tl-cap">${esc(t.cap)}</p>`:""}</div>`;
   const flow=f=>`<div class="flow">${f.cols.map(([h,items],i)=>`${i?`<svg class="flow-ar" viewBox="0 0 40 20" aria-hidden="true"><path d="M3 10 H34 M27 4 L35 10 L27 16"/></svg>`:""}<div class="flow-c${i===1?" mid":""}"><h5>${esc(h)}</h5>${items.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`).join("")}</div>${f.note?`<p class="flow-note hand">${esc(f.note)}</p>`:""}`;
+  const pcon=s=>`<svg class="pcon" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${s<0?"M100 1 C80 2 52 6 50 27":"M0 1 C20 2 48 6 50 27"}"/></svg><svg class="parr" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1 L6 7 L11 1"/></svg>`;
   const ptree=t=>`<div class="ptree">
     <div class="pq">${esc(t.q1)}</div>
     <div class="pbr">
-      <div class="pcol"><span class="pyn hand">yes</span><div class="pres"><b>${esc(t.yes[0])}</b><span>${esc(t.yes[1])}</span></div></div>
-      <div class="pcol"><span class="pyn hand">no</span><div class="pq sm">${esc(t.q2)}</div>
+      <div class="pcol l">${pcon(-1)}<span class="pyn hand">yes</span><div class="pres"><b>${esc(t.yes[0])}</b><span>${esc(t.yes[1])}</span></div></div>
+      <div class="pcol r">${pcon(1)}<span class="pyn hand">no</span><div class="pq sm">${esc(t.q2)}</div>
         <div class="pbr">
-          <div class="pcol"><span class="pyn hand">yes</span><div class="pres"><b>${esc(t.yes2[0])}</b><span>${esc(t.yes2[1])}</span></div></div>
-          <div class="pcol"><span class="pyn hand">no</span><div class="pres"><b>${esc(t.no2[0])}</b><span>${esc(t.no2[1])}</span></div></div>
+          <div class="pcol l">${pcon(-1)}<span class="pyn hand">yes</span><div class="pres"><b>${esc(t.yes2[0])}</b><span>${esc(t.yes2[1])}</span></div></div>
+          <div class="pcol r">${pcon(1)}<span class="pyn hand">no</span><div class="pres"><b>${esc(t.no2[0])}</b><span>${esc(t.no2[1])}</span></div></div>
         </div></div>
     </div></div>`;
   const pex=e=>`<div class="pex"><div class="pex-h"><span class="hand">${esc(e.title)}</span></div><table><tbody>${e.rows.map(([s,p,n,c])=>`<tr class="${c||""}"><td>${esc(s)}</td><td>${esc(p)}</td><td>${esc(n)}</td></tr>`).join("")}</tbody></table><div class="pex-r">→ <b>${esc(e.result)}</b></div></div>`;
