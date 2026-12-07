@@ -534,3 +534,12 @@ body.open main,body.open footer{display:none}
 .pf-m{overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 55%,#fff)}
 .pm-pick svg path{opacity:.85}
 .meta .ico-links{display:flex;gap:7px;margin:2px 0 0}
+/* Peeko how-it-works: option C, open steps with hand arrows (12-07) */
+.pflow{gap:0 28px;position:relative}
+.pf,.pf:nth-child(n){background:none!important;padding:0;border-radius:0;transform:none!important;margin-top:0}
+.pf:before{display:none}
+.pf:not(:last-child):after{content:"→";position:absolute;right:-22px;top:46px;font-family:"Nanum Pen Script",cursive;font-size:30px;color:var(--hand)}
+.pf-m{background:#f3f1e8!important;border:0!important;border-radius:12px}
+.pf-k{font-family:"Nanum Pen Script",cursive;text-transform:none;font-size:22px;letter-spacing:0;font-weight:400;color:var(--hand)}
+.pm-build u:first-child{background:var(--hl);border-color:var(--ink)}
+@media(max-width:700px){.pflow{gap:22px 18px}.pf:not(:last-child):after{display:none}}
