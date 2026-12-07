@@ -228,3 +228,13 @@ body.open main,body.open footer{display:none}
 .callout{background:none;border-radius:0;padding:26px 0 0;margin:0 0 4px;border-top:1px solid var(--line)}.meta+.callout{border-top:0;padding-top:8px}.callout h4{font-size:22px;margin-bottom:12px}
 /* two-part case study switch */
 .lensseg{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 22px}.lensseg .hand{font-size:22px;color:var(--mute)}.segs{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;gap:2px}.seg{font:500 14px/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;padding:8px 14px;border-radius:999px;border:0;background:none;color:var(--mute)}.seg.on{background:var(--hl);color:var(--ink)}button.seg{cursor:pointer}button.seg:hover{color:var(--ink);background:#f4f6c4}
+/* handwriting unified (12-07): Nanum Pen Script, level, ballpoint ink; logo keeps Caveat */
+.hand:not(.logo),.madein{font-family:"Nanum Pen Script",cursive}
+.aside{font-size:32.5px;transform:none}
+.madein{font-size:35px;color:#34405a}
+.lensseg .hand{font-size:27.5px}
+.pb-pol{--pb-hand:"Nanum Pen Script";--pb-hs:1.05;--pb-ink:#34405a}
+.pb-top,.pb-hw,.pb-list,.pb-hint{transform:none}
+.pb-hint{font-family:"Nanum Pen Script",cursive;font-size:22px}
+/* polaroid back layout: content block sits in the space under the tape; charts and their titles centred */
+.pb-back>:last-child{margin-top:3.5cqw;margin-bottom:auto}.pb-back>.pb-tape+*{margin-top:auto!important}.pb-back>.pb-tape+*:last-child{margin-bottom:auto}.pb-back{padding-bottom:9%}.pb-back svg{margin-left:auto;margin-right:auto}.pb-top:has(+svg){text-align:center!important}

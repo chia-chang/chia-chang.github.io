@@ -15,21 +15,23 @@ function mapSVG(){
   <div><div class="pb-hw" style="font-size:calc(8.5cqw*var(--pb-hs))">Exploring Earth…</div><div class="pb-bar" style="margin-top:1.5cqw"><i></i></div><div class="pb-hw pb-s" style="margin-top:1.5cqw">0.00026% loaded. Still buffering.</div></div>`;
 }
 function plotSVG(){
-  const pts=[[20,90],[26,86],[24,78],[32,88],[36,82],[30,74],[42,90],[22,70],[38,72],[28,93],[46,84],[34,95],[48,77]];
-  const d=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${MUTE}" opacity=".6"/>`).join('');
-  return `<div class="pb-tape">plt.<b>scatter</b>(seen, love)
+  const one=[ // 14 musicals seen once (16 total with Wicked 2x, Hamilton 3x)
+    [-5,84],[3,90],[-2,76],[6,80],[-7,92],[1,70],[5,96],[-4,66],[7,73],[0,86],[-6,58],[4,62],[-3,34],[3,42]];
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${MUTE}" opacity=".6"/>`;
+  const d=one.map(([dx,y])=>dot(45+dx,y)).join('')+dot(95,92);
+  return `<div class="pb-tape" style="font-size:5.3cqw">sns.<b>stripplot</b>(x=seen, y=love)
 plt.<b>annotate</b>("Hamilton")</div>
-  <div class="pb-top">Broadway, plotted</div>
-  <svg viewBox="0 0 170 124" aria-hidden="true">
+  <div class="pb-top">every musical I've seen</div>
+  <svg viewBox="0 0 170 132" aria-hidden="true">
     <path d="M14 4 C15 40 13 80 14 106 C60 107 110 105 162 106" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>
     <path d="M10 10 L14 3 L18 10 M155 102 L163 106 L155 110" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     ${d}
-    <circle cx="86" cy="54" r="2.8" fill="${MUTE}"/><text x="92" y="58" font-size="11" fill="${MUTE}">Wicked</text>
-    <circle cx="142" cy="16" r="10" fill="#eef27a"/><circle cx="142" cy="16" r="3.2" fill="${INK}"/>
-    <path d="M129 22 C118 30 108 30 100 25" fill="none" stroke="${INK}" stroke-width="1.1"/>
-    <text x="40" y="26" font-size="16" fill="${INK}">Hamilton</text>
-    <text x="42" y="38" font-size="11" fill="${MUTE}">(outlier, n=3)</text>
-    <text x="162" y="120" font-size="11.5" text-anchor="end" fill="${MUTE}">times watched</text>
+    <circle cx="145" cy="16" r="10" fill="#eef27a"/><circle cx="145" cy="16" r="3.2" fill="${INK}"/>
+    <path d="M132 22 C121 30 111 30 103 25" fill="none" stroke="${INK}" stroke-width="1.1"/>
+    <text x="50" y="26" font-size="16" fill="${INK}">Hamilton</text>
+    <text x="52" y="38" font-size="11" fill="${MUTE}">(outlier, n=3)</text>
+    <text x="45" y="119" font-size="11.5" text-anchor="middle" fill="${INK}">1</text><text x="95" y="119" font-size="11.5" text-anchor="middle" fill="${INK}">2</text><text x="145" y="119" font-size="11.5" text-anchor="middle" fill="${INK}">3</text>
+    <text x="162" y="131" font-size="11" text-anchor="end" fill="${MUTE}">times watched</text>
     <text x="8" y="104" font-size="11.5" fill="${MUTE}" transform="rotate(-90 8 104)">would watch again</text>
   </svg>`;
 }
@@ -63,7 +65,7 @@ function filmHTML(){
   return `<div class="pb-tape"><b>SELECT</b> title <b>FROM</b> films
 <b>ORDER BY</b> rating <b>DESC</b>
 <b>LIMIT</b> 5;</div>
-  <div style="position:relative"><div class="pb-top" style="text-align:left;margin:0 0 1cqw">728 films logged</div>
+  <div style="position:relative"><div class="pb-top" style="text-align:left;margin:0 0 1cqw">my top 5 films</div>
   <ol class="pb-list">
     <li><em>1</em><span>The Legend of 1900</span></li>
     <li><em>2</em>WALL·E</li>
@@ -71,7 +73,8 @@ function filmHTML(){
     <li><em>4</em>Whiplash</li>
     <li><em>5</em>Past Lives</li>
   </ol>
-  ${sticker('popcorn',8,'position:absolute;right:-2cqw;top:12cqw')}${sticker('clap',-8,'position:absolute;right:20cqw;top:40cqw')}</div>`;
+  ${sticker('popcorn',8,'position:absolute;right:-2cqw;top:12cqw')}${sticker('clap',-8,'position:absolute;right:20cqw;top:40cqw')}</div>
+  <div class="pb-hw pb-s" style="text-align:right">728 films logged</div>`;
 }
 function piece(x,y,s,sides,fill){
   const k=s*.12,n=s*.3;
@@ -99,11 +102,13 @@ function puzzleHTML(){
   const labs=[['corners'],['edges'],['2 in','2 out'],['all out']];
   cols.forEach((c,i)=>{const x=14+i*40;labs[i].forEach((l,m)=>{g+=`<text x="${x+7.5}" y="${(labs[i].length>1?2:10)+m*10}" font-size="11" text-anchor="middle" fill="${MUTE}">${l}</text>`});c.forEach((sd,j)=>{g+=piece(x+((i*5+j*3)%5)-2,28+j*23,15,sd,'none')})});
   return `<div class="pb-tape"><b>GROUP BY</b> shape;</div>
+  <div class="pb-top" style="text-align:left">how I do puzzles:</div>
   <svg viewBox="0 -10 170 128" aria-hidden="true">${g}</svg>
-  <div><div class="pb-hw">Sort first. Then build.</div><div class="pb-hw pb-s">(how I do puzzles, and data)</div></div>`;
+  <div><div class="pb-hw">Sort first. Then build.</div><div class="pb-hw pb-s">(same with data)</div></div>`;
 }
 
-const BACKS=[mapSVG,rankHTML,filmHTML,puzzleHTML,plotSVG];
+
+const BACKS=[mapSVG,rankHTML,plotSVG,puzzleHTML,filmHTML];
 // Front photos, shown in this order. Each click that turns the card back to the front moves to the next one.
 const FRONTS=[
   ['images/chia-polaroid.jpg','Chia smiling inside a blue ice cave in Iceland'],
