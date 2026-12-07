@@ -425,3 +425,6 @@ body.open main,body.open footer{display:none}
 .pts-top.withimg .fig{margin:0}
 .pts-top.withimg .pts-tiers{grid-template-columns:1fr;gap:14px;margin:0}
 @media(max-width:600px){.pts-top.withimg{grid-template-columns:1fr;gap:12px}}
+/* tiers: highlighter swipe in the badge colour instead of top rules */
+.pt-tier{border-top:0;padding:0}
+.pt-tier b{background:linear-gradient(transparent 45%,color-mix(in srgb,var(--c) 70%,white) 45%, color-mix(in srgb,var(--c) 70%,white) 92%,transparent 92%);padding:0 3px}
