@@ -428,3 +428,16 @@ body.open main,body.open footer{display:none}
 /* tiers: highlighter swipe in the badge colour instead of top rules */
 .pt-tier{border-top:0;padding:0}
 .pt-tier b{background:linear-gradient(transparent 45%,color-mix(in srgb,var(--c) 70%,white) 45%, color-mix(in srgb,var(--c) 70%,white) 92%,transparent 92%);padding:0 3px}
+
+/* Scratch Jr: real badges grouped by tier */
+.pts-b{margin:4px 0 22px}
+.pb-row{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.pb-row:last-child{border-bottom:0}
+.pb-t b{font-family:Fraunces,serif;font-weight:600;font-size:15.5px;padding:0 3px;margin-right:6px;background:linear-gradient(transparent 45%,color-mix(in srgb,var(--c) 70%,white) 45%,color-mix(in srgb,var(--c) 70%,white) 92%,transparent 92%)}
+.pb-t span{font-size:13px;color:var(--mute)}
+.pb-t em{display:block;font-style:normal;font-size:13.5px;margin-top:3px}
+.pb-i{display:flex;flex-wrap:wrap;gap:4px}
+.pb-i img{width:54px;height:54px;transition:transform .2s}
+.pb-i img:hover{transform:scale(1.18) rotate(-6deg)}
+@media(prefers-reduced-motion:reduce){.pb-i img{transition:none}}
+@media(max-width:600px){.pb-row{grid-template-columns:1fr;gap:8px}.pb-i{gap:2px}.pb-i img{width:36px;height:36px}}
