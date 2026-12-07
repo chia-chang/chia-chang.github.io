@@ -441,3 +441,8 @@ body.open main,body.open footer{display:none}
 .pb-i img:hover{transform:scale(1.18) rotate(-6deg)}
 @media(prefers-reduced-motion:reduce){.pb-i img{transition:none}}
 @media(max-width:600px){.pb-row{grid-template-columns:1fr;gap:8px}.pb-i{gap:2px}.pb-i img{width:36px;height:36px}}
+
+/* wizard levels: stars under the three wand badges */
+.pb-b{position:relative;display:inline-block}
+.pb-b[data-st]:after{content:attr(data-st);position:absolute;left:0;right:0;bottom:-7px;text-align:center;font-size:10px;line-height:1;letter-spacing:-1px;color:#d9a400;text-shadow:0 0 2px #fff,0 0 2px #fff}
+.lvnum .pb-b[data-lv]:after{content:attr(data-lv);left:auto;right:-2px;bottom:-2px;width:17px;height:17px;line-height:17px;border-radius:50%;background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:0;text-shadow:none}
