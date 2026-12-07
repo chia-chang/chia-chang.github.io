@@ -543,3 +543,10 @@ body.open main,body.open footer{display:none}
 .pf-k{font-family:"Nanum Pen Script",cursive;text-transform:none;font-size:22px;letter-spacing:0;font-weight:400;color:var(--hand)}
 .pm-build u:first-child{background:var(--hl);border-color:var(--ink)}
 @media(max-width:700px){.pflow{gap:22px 18px}.pf:not(:last-child):after{display:none}}
+
+/* SQL snippet (collapsible) */
+details.sql{margin:12px 0 18px}
+details.sql summary{cursor:pointer;display:inline-block;font-size:.85rem;color:var(--ink,#1a1a1a);border:1.5px solid currentColor;border-radius:999px;padding:3px 12px;list-style:none}
+details.sql summary::-webkit-details-marker{display:none}
+details.sql summary:hover{background:#fff3a3}
+details.sql pre{margin:10px 0 0;padding:14px 16px;background:#f6f5f1;border-radius:8px;overflow-x:auto;font-size:.8rem;line-height:1.5}
