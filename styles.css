@@ -471,18 +471,22 @@ body.open main,body.open footer{display:none}
 .shots img{border:0;border-radius:8px}
 .shots img{aspect-ratio:2.25/1;object-fit:cover;object-position:top}
 
-/* Podcast: release calendar, GitHub-contribution style */
+
+/* Podcast: release weeks, one square per week, one row per year */
 .cal{margin:12px 0 20px}
-.cal-t{margin:0 0 6px!important;font-size:20px;color:var(--hand)}
-.cal-scroll{overflow-x:auto;padding-bottom:4px}
-.cal-m,.cal-g{display:grid;grid-template-columns:repeat(var(--w),11px);gap:2px;width:max-content}
-.cal-m{height:16px;font-size:11px;color:var(--mute)}.cal-m span{white-space:nowrap}
-.cal-g{grid-template-rows:repeat(7,11px)}
-.cal-g i{width:11px;height:11px;border-radius:2px;background:#ecebe5}
+.cal-t{margin:0 0 8px!important;font-size:20px;color:var(--hand)}
+.cal-row{display:grid;grid-template-columns:44px 1fr;align-items:end;gap:6px;margin:0 0 10px}
+.cal-row>b{font-size:13px;font-weight:600;color:var(--mute);padding-bottom:1px}
+.cal-m,.cal-g{display:grid;grid-template-columns:repeat(36,15px);gap:4px}
+.cal-m{font-size:11px;color:var(--mute);height:16px}.cal-m span{white-space:nowrap}
+.cal-g i,.cal-l i{display:block;width:15px;height:15px;border-radius:3px;background:#ecebe5}
 .cal i.on{background:#b9a6e6}.cal i.on.iv{background:#f0b94a}
 .cal-g i.on:hover{outline:1.5px solid var(--ink)}
-.cal-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin:8px 0 0!important}
-.cal-l i{display:inline-block;width:11px;height:11px;border-radius:2px}.cal-l i+i,.cal-l i.iv{margin-left:8px}
+.cal-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin:10px 0 0!important}
+.cal-l i{width:12px;height:12px;display:inline-block}.cal-l i:not(:first-child){margin-left:10px}
 .cal-l span{flex-basis:100%;margin-top:2px}
-.cal-m,.cal-g{grid-template-columns:repeat(var(--w),9px)}.cal-g{grid-template-rows:repeat(7,9px)}.cal-g i{width:9px;height:9px}
-@media(max-width:600px){.cal-m,.cal-g{grid-template-columns:repeat(var(--w),8px)}.cal-g{grid-template-rows:repeat(7,8px)}.cal-g i{width:8px;height:8px}.cal-m,.cal-g{gap:1.5px}}
+@media(max-width:600px){.cal-row{grid-template-columns:1fr;gap:2px}.cal-m,.cal-g{grid-template-columns:repeat(36,7px);gap:2.5px}.cal-g i{width:7px;height:7px;border-radius:2px}.cal-m span{font-size:9.5px}}
+/* podcast listen-on row */
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 18px!important}
+.listen .hand{font-size:20px;color:var(--hand);margin-right:2px}
+.listen .btn{padding:6px 13px;font-size:13.5px}
