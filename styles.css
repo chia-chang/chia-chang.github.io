@@ -347,3 +347,6 @@ body.open main,body.open footer{display:none}
 .ptree .pcol.r .pyn{left:calc(25% - 10px);top:2px}
 .ptree .pcol.l .pyn{right:calc(50% + 10px);left:auto;top:16px}.ptree .pcol.r .pyn{left:calc(50% + 12px);right:auto;top:16px}
 .ptree .pcol.l>.pyn{right:calc(50% + 10px);left:auto}.ptree .pcol.r>.pyn{left:calc(50% + 12px);right:auto}
+.ptree .pbr{padding-top:14px}
+.ptree .pbr:before{display:block;content:"";position:absolute;top:0;left:calc(50% - .5px);height:15px;border-left:1.6px solid var(--hand)}
+.ptree .pcol.l>.pyn{right:calc(50% + 8px);top:12px}.ptree .pcol.r>.pyn{left:calc(50% + 9px);top:12px}
