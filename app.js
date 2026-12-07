@@ -69,7 +69,7 @@ function pageHTML(p){
   <div class="meta">
     ${p.type.length?`<div><span>Type</span>${p.type.map(esc).join(" · ")}</div>`:""}
     ${p.lang.length?`<div><span>Tools</span>${p.lang.map(esc).join(" · ")}</div>`:""}
-    ${p.gh||p.web?`<div><span>Links</span>${[p.gh?`<a href="${p.gh}">GitHub ↗</a>`:"",p.web?`<a href="${p.web}">Website ↗</a>`:""].filter(Boolean).join(" · ")}</div>`:""}
+    ${p.gh||p.web?`<div><span>Links</span>${[p.gh?`<a href="${p.gh}">GitHub ↗</a>`:"",p.web?`<a href="${p.web}">Website ↗</a>`:"",...(p.more||[]).map(([l,u])=>`<a href="${u}">${l} ↗</a>`)].filter(Boolean).join(" · ")}</div>`:""}
   </div>
   ${content}
   ${next}<div class="ctas">${links}<button class="btn" data-back><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> All projects</button></div>`;
