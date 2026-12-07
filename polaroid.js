@@ -134,3 +134,18 @@ btn.addEventListener('click',()=>{
   }
 });
 })();
+
+/* hover: pop 3 small stars around the polaroid */
+(function(){
+  const pol=document.querySelector('.pb-pol'),wrap=document.querySelector('.pwrap');if(!pol||!wrap)return;
+  const STAR='<svg viewBox="0 0 54 56" aria-hidden="true"><path d="M27 4 L30 20 L44 11 L34 26 L51 30 L34 34 L42 49 L29 38 L25 53 L22 38 L8 47 L17 33 L2 28 L18 24 L10 10 L24 19 Z"/></svg>';
+  const spots=[[-8,8,36],[96,-4,30],[104,62,26],[-6,78,24]];
+  pol.addEventListener('mouseenter',()=>{
+    const pr=pol.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+    spots.slice().sort(()=>Math.random()-.5).slice(0,3).forEach(([x,y,s],i)=>{
+      const d=document.createElement('span');d.className='fxstar';d.innerHTML=STAR;
+      d.style.cssText=`width:${s}px;height:${s}px;left:${pr.left-wr.left+pr.width*x/100-s/2}px;top:${pr.top-wr.top+pr.height*y/100-s/2}px;animation-delay:${i*.09}s`;
+      wrap.appendChild(d);setTimeout(()=>d.remove(),1300);
+    });
+  });
+})();
