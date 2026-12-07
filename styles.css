@@ -376,3 +376,17 @@ body.open main,body.open footer{display:none}
 .ask p{margin:0!important}
 .ask .hand{display:block;font-size:18px;line-height:1}
 @media(max-width:600px){.ask{grid-template-columns:1fr}}
+
+/* Scratch Jr: themes -> concept path */
+.cpath{display:grid;grid-template-columns:1fr 40px 1.4fr;align-items:center;gap:10px;margin:14px 0 18px}
+.cpath .hand{margin:0 0 8px!important;font-size:21px;color:var(--hand)}
+.cp-themes{display:flex;flex-wrap:wrap;gap:8px}
+.cp-themes span{padding:6px 12px;border-radius:999px;background:#ecebe5;color:var(--mute);font-size:14px}
+.cp-themes span:nth-child(1){transform:rotate(-3deg)}.cp-themes span:nth-child(2){transform:rotate(2deg) translateY(6px)}
+.cp-ar{width:36px;fill:none;stroke:var(--hand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cp-after ol{list-style:none;margin:0;padding:0}
+.cp-after li{display:flex;align-items:baseline;gap:10px;margin:0 0 6px calc(var(--i) * 14px);padding:6px 10px;border-left:3px solid var(--hl);background:#fbfbe6;border-radius:0 8px 8px 0}
+.cp-after li b{font-family:Fraunces,serif;font-weight:600;font-size:15px;white-space:nowrap}
+.cp-after li span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.cpath{grid-template-columns:1fr}.cp-ar{transform:rotate(90deg);margin:0 auto}.cp-after li{margin-left:calc(var(--i) * 8px)}}
+@media(max-width:600px){.cp-ar{margin:14px auto 0}}
