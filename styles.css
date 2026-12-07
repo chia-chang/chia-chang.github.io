@@ -294,3 +294,4 @@ body.open main,body.open footer{display:none}
 .tl-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
 .tl-add .hand{font-size:22px;color:var(--hand);margin-right:4px}
 .tl-tag{font-size:13.5px;padding:4px 11px;border-radius:999px;background:#f4f6c4;color:var(--ink)}
+.fig.sm:has(img[src*="nta/final-50d"]){max-width:560px}
