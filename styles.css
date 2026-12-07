@@ -528,3 +528,8 @@ body.open main,body.open footer{display:none}
 .lk-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.lk-row .ico-links{margin-left:8px}
 .meta .lk-row .ico-links{display:inline-flex;margin:0 0 0 8px;font-size:inherit;letter-spacing:0;text-transform:none}
 @media(max-width:700px){.pf-m{height:74px;padding:7px}.pm-und,.pm-build{font-size:8.5px}.pm-search{font-size:9.5px}}
+/* Peeko cards: softer, closer to the portfolio's pastel tags */
+.pf{background:color-mix(in srgb,var(--c) 42%,#fbfaf5)}
+.pf:before{background:color-mix(in srgb,var(--c) 42%,#fbfaf5)}
+.pf-m{overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 55%,#fff)}
+.pm-pick svg path{opacity:.85}
