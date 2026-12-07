@@ -460,3 +460,29 @@ body.open main,body.open footer{display:none}
 .shots a:hover img{transform:translateY(-3px)}
 .shots figcaption{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.4}
 @media(max-width:600px){.shots{grid-template-columns:1fr;gap:16px}}
+
+/* Peeko three steps: coloured folder tab + number */
+.shots figure{background:var(--c);border-radius:4px 14px 14px 14px;padding:12px 10px 10px;position:relative;margin-top:14px}
+.shots figure:before{content:"";position:absolute;left:0;top:-12px;width:42%;height:14px;background:var(--c);border-radius:8px 10px 0 0}
+.shots figcaption{margin:0 0 10px!important;padding:0 4px;color:var(--ink)}
+.sh-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#7ee0b0;font-size:12px;font-weight:600;margin-right:7px;vertical-align:1px}
+.shots figcaption b{font-family:Fraunces,serif;font-weight:600;font-size:16px}
+.sh-d{display:block;font-size:13px;color:#3d3f42;margin-top:4px}
+.shots img{border:0;border-radius:8px}
+.shots img{aspect-ratio:2.25/1;object-fit:cover;object-position:top}
+
+/* Podcast: release calendar, GitHub-contribution style */
+.cal{margin:12px 0 20px}
+.cal-t{margin:0 0 6px!important;font-size:20px;color:var(--hand)}
+.cal-scroll{overflow-x:auto;padding-bottom:4px}
+.cal-m,.cal-g{display:grid;grid-template-columns:repeat(var(--w),11px);gap:2px;width:max-content}
+.cal-m{height:16px;font-size:11px;color:var(--mute)}.cal-m span{white-space:nowrap}
+.cal-g{grid-template-rows:repeat(7,11px)}
+.cal-g i{width:11px;height:11px;border-radius:2px;background:#ecebe5}
+.cal i.on{background:#b9a6e6}.cal i.on.iv{background:#f0b94a}
+.cal-g i.on:hover{outline:1.5px solid var(--ink)}
+.cal-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin:8px 0 0!important}
+.cal-l i{display:inline-block;width:11px;height:11px;border-radius:2px}.cal-l i+i,.cal-l i.iv{margin-left:8px}
+.cal-l span{flex-basis:100%;margin-top:2px}
+.cal-m,.cal-g{grid-template-columns:repeat(var(--w),9px)}.cal-g{grid-template-rows:repeat(7,9px)}.cal-g i{width:9px;height:9px}
+@media(max-width:600px){.cal-m,.cal-g{grid-template-columns:repeat(var(--w),8px)}.cal-g{grid-template-rows:repeat(7,8px)}.cal-g i{width:8px;height:8px}.cal-m,.cal-g{gap:1.5px}}
