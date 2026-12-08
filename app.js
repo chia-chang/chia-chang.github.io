@@ -13,11 +13,17 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tg=([n,c])=>`<span class="tag ${c}">${esc(n)}</span>`;
 
+const cardLinks=p=>[p.gh&&["Code",p.gh],p.web&&["Live",p.web]].filter(Boolean).map(([n,u])=>`<span class="clink" role="link" tabindex="0" data-u="${esc(u)}">${n} ↗</span>`).join("");
 $("#jump").innerHTML=GROUPS.map(([k,n])=>`<a href="#g-${k}" data-k="${k}">${n} ↓</a>`).join("");
-$("#groups").innerHTML=GROUPS.map(([k,n,sub])=>{const items=P.filter(p=>p.g===k);return `<div class="group" id="g-${k}"><div class="ghead"><h3>${n}</h3></div><p class="gsub">${sub}</p><div class="grid${items.length===1?" solo":""}">${items.map(p=>`<button class="card" data-id="${p.id}" data-g="${p.g}"><div class="body"><span class="ico">${svg(p.ic,"")}</span><h3><span>${esc(p.t)}</span></h3><div class="impact">${esc(p.imp)}</div><p>${esc(p.sum)}</p><div class="tags">${p.hi.slice(0,3).map(tg).join("")}</div><span class="more">Open →</span></div></button>`).join("")}</div></div>`}).join("");
+$("#groups").innerHTML=GROUPS.map(([k,n,sub])=>{const items=P.filter(p=>p.g===k);return `<div class="group" id="g-${k}"><div class="ghead"><h3>${n}</h3></div><p class="gsub">${sub}</p><div class="grid${items.length===1?" solo":""}">${items.map(p=>`<button class="card" data-id="${p.id}" data-g="${p.g}"><div class="body"><span class="ico">${svg(p.ic,"")}</span><h3><span>${esc(p.t)}</span></h3><div class="impact">${esc(p.imp)}</div><p>${esc(p.sum)}</p><div class="tags">${p.hi.slice(0,3).map(tg).join("")}</div><div class="cfoot"><span class="more">Open →</span>${cardLinks(p)}</div></div></button>`).join("")}</div></div>`}).join("");
 
-/* small jump buttons scroll to each group (keeps the URL clean for the #/id router) */
+/* small jump links scroll to each group (keeps the URL clean for the #/id router) */
 document.querySelectorAll("#jump a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#g-"+a.dataset.k).scrollIntoView({behavior:"smooth"})}));
+/* in-page nav links scroll without leaving #work/#about/#contact in the URL */
+document.querySelectorAll('.pills a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));if(!t)return;e.preventDefault();const go=()=>t.scrollIntoView({behavior:"smooth"});if(document.body.classList.contains("open")){history.replaceState(null,"",location.pathname+location.search);unrender();setTimeout(go,80)}else go()}));
+/* small Code / Live links on cards: open the link, not the project page */
+$("#groups").addEventListener("click",e=>{const l=e.target.closest(".clink");if(l){e.stopPropagation();Object.assign(document.createElement("a"),{href:l.dataset.u,target:"_blank",rel:"noopener"}).click()}},true);
+$("#groups").addEventListener("keydown",e=>{const l=e.target.closest(".clink");if(l&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();l.click()}},true);
 
 let last=null;
 function pageHTML(p){

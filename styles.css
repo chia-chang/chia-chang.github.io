@@ -550,3 +550,12 @@ details.sql summary{cursor:pointer;display:inline-block;font-size:.85rem;color:v
 details.sql summary::-webkit-details-marker{display:none}
 details.sql summary:hover{background:#fff3a3}
 details.sql pre{margin:10px 0 0;padding:14px 16px;background:#f6f5f1;border-radius:8px;overflow-x:auto;font-size:.8rem;line-height:1.5}
+
+/* card footer: Open + small Code/Live links; impact number as focus */
+.cfoot{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:14px}
+.cfoot .more{margin:0;padding:0;margin-right:auto}
+.clink{font-size:13px;color:var(--mute);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.clink:hover,.clink:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
+.card .impact{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:17px;line-height:1.3;color:var(--ink)}
+/* hero: slightly smaller polaroid on desktop so the intro leads */
+@media(min-width:761px){.hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.pb-pol{width:min(290px,100%)}}
