@@ -2,7 +2,7 @@
    1. No Traffic Alert: a small table re-sorts itself from A → Z to € at risk (rows copied from the synthetic dashboard).
    2. Pricing: the worked example picks its winner step by step.
    3. Homepage COVID card: "15 min" counts down from 210.
-   4. Polaroid musicals plot: axes draw, then the dots land one by one, each time that back is turned to.
+   4. Polaroid musicals plot: axes draw, dots land one by one, then Hamilton gets circled and labelled.
    People who ask for reduced motion see the finished state straight away. */
 (function(){
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,13 +52,16 @@ if(imp&&!reduce&&imp.innerHTML.includes("15 min")){
   once(imp,async()=>{await wait(500);const t0=performance.now(),D=1600;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);c.textContent=Math.round(210-195*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},.8);
 }
 
-/* 4. musicals plot on the polaroid */
+/* 4. musicals plot: axes draw, the data dots land one by one, and only then is Hamilton circled and labelled */
 const pol=document.querySelector(".pb-pol");
 if(pol&&!reduce)new MutationObserver(()=>{
   const s=pol.querySelector(".pb-back svg");if(!s||!pol.classList.contains("pb-flip"))return;
   if(!/stripplot/.test(pol.querySelector(".pb-back").textContent))return;
-  s.classList.remove("pl-in");s.querySelectorAll("path").forEach(p=>p.setAttribute("pathLength","1"));
-  s.querySelectorAll("circle").forEach((c,i)=>c.style.setProperty("--di",i));
+  s.classList.remove("pl-in");
+  const ps=[...s.querySelectorAll("path")];ps.forEach(p=>p.setAttribute("pathLength","1"));
+  ps.forEach((p,i)=>p.classList.add(i<2?"pl-ax":"pl-ann"));
+  let n=0;s.querySelectorAll("circle").forEach(c=>{const f=c.getAttribute("fill");if(f==="#eef27a")c.classList.add("pl-halo");else{c.classList.add("pl-dot");c.style.setProperty("--di",n++)}});
+  [...s.querySelectorAll("text")].forEach(t=>t.classList.add(/Hamilton|outlier/.test(t.textContent)?"pl-lab":"pl-axt"));
   s.classList.add("pl");void s.getBBox();requestAnimationFrame(()=>s.classList.add("pl-in"));
 }).observe(pol,{attributes:true,attributeFilter:["class"]});
 })();
