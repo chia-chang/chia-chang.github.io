@@ -123,5 +123,4 @@ document.addEventListener("selectionchange",q);addEventListener("scroll",q,true)
 const map={d1:["twink",800],d2:["fly",2400],d3:["grow",1200],d4:["spin",1000]};
 Object.entries(map).forEach(([d,[c,ms]])=>{const el=document.querySelector(".doodle."+d);if(!el)return;el.classList.add("egg");el.addEventListener("click",()=>{once(el,c,ms);if(d==="d4"){const l=document.querySelector(".lucky");l.classList.add("on");clearTimeout(l._t);l._t=setTimeout(()=>l.classList.remove("on"),1800)}})});
 const d4=document.querySelector(".doodle.d4");if(d4){const l=document.createElement("span");l.className="lucky";l.textContent="lucky you";l.setAttribute("aria-hidden","true");d4.after(l)}
-let saved="";document.addEventListener("visibilitychange",()=>{if(document.hidden){saved=document.title;document.title="Chia Chang · Don't forget me 🍀"}else if(saved){document.title=saved}});
 })();
