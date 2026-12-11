@@ -117,3 +117,11 @@ function draw(){L.textContent="";const s=getSelection();if(!s.rangeCount||s.isCo
 for(const r of rects(s.getRangeAt(0))){if(r.width<2)continue;const l=lines.find(o=>Math.abs(o.t+o.h-r.bottom)<5);if(l){l.x0=Math.min(l.x0,r.left);l.x1=Math.max(l.x1,r.right);l.t=Math.min(l.t,r.top);l.h=Math.max(l.h,r.height)}else lines.push({t:r.top,h:r.height,x0:r.left,x1:r.right})}
 lines.forEach((o,i)=>{const e=document.createElement("i");const h=o.h*.6;e.style.cssText=`left:${o.x0-3}px;top:${o.t+o.h-h-o.h*.08}px;width:${o.x1-o.x0+6}px;height:${h}px;transform:rotate(${(i%2?-1:1)*.3}deg)`;L.append(e)})}
 document.addEventListener("selectionchange",q);addEventListener("scroll",q,true);addEventListener("resize",q)})();
+
+/* hidden details (12-11) */
+(()=>{const once=(el,c,ms)=>{if(el.classList.contains(c))return;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)};
+const map={d1:["twink",800],d2:["fly",2400],d3:["grow",1200],d4:["spin",1000]};
+Object.entries(map).forEach(([d,[c,ms]])=>{const el=document.querySelector(".doodle."+d);if(!el)return;el.classList.add("egg");el.addEventListener("click",()=>{once(el,c,ms);if(d==="d4"){const l=document.querySelector(".lucky");l.classList.add("on");clearTimeout(l._t);l._t=setTimeout(()=>l.classList.remove("on"),1800)}})});
+const d4=document.querySelector(".doodle.d4");if(d4){const l=document.createElement("span");l.className="lucky";l.textContent="lucky you";l.setAttribute("aria-hidden","true");d4.after(l)}
+let saved="";document.addEventListener("visibilitychange",()=>{if(document.hidden){saved=document.title;document.title="Still buffering… come back 👋"}else if(saved){document.title=saved}});
+})();

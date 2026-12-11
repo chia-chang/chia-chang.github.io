@@ -667,3 +667,18 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 @media(prefers-color-scheme:dark){.hlsel{mix-blend-mode:normal}.hlsel i{opacity:.35}}
 :root[data-theme=dark] .hlsel{mix-blend-mode:normal}:root[data-theme=dark] .hlsel i{opacity:.35}
 :root[data-theme=light] .hlsel{mix-blend-mode:multiply}:root[data-theme=light] .hlsel i{opacity:1}
+/* hidden details (12-11) */
+.doodle.egg{pointer-events:auto;cursor:pointer}
+.doodle.egg:after{content:"";position:absolute;inset:-10px}
+.d2.fly{animation:fly 2.4s cubic-bezier(.5,0,.4,1) 1}
+@keyframes fly{0%{transform:none}45%{transform:translate(70vw,-30vh) rotate(-14deg);opacity:1}46%{opacity:0;transform:translate(70vw,-30vh)}47%{opacity:0;transform:translate(-70vw,20vh) rotate(-8deg)}48%{opacity:1}100%{transform:none}}
+.d3.grow path:nth-child(-n+3){transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s ease-in-out 1}
+.d3.grow path:nth-child(2){animation-delay:.12s}.d3.grow path:nth-child(3){animation-delay:.24s}
+@keyframes grow{50%{transform:scaleY(1.45)}}
+.d1.twink{animation:twink .8s ease-in-out 1}
+@keyframes twink{40%{transform:scale(1.35) rotate(25deg)}70%{transform:scale(.9) rotate(-8deg)}}
+.d4.spin{animation:spin 1s ease-in-out 1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lucky{position:absolute;left:44px;bottom:-4%;font:26px/1 "Nanum Pen Script",cursive;color:var(--hand);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.lucky.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.d2.fly,.d3.grow path,.d1.twink,.d4.spin{animation:none!important}}
