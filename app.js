@@ -100,3 +100,10 @@ const h=$("#name"),name="Hi, I'm Chia.";
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){h.textContent=name}
 else{let j=0;const t=setInterval(()=>{j++;h.innerHTML=esc(name.slice(0,j))+'<span class="caret"></span>';if(j>=name.length)clearInterval(t)},110)}
 }
+
+/* copy email */
+document.querySelectorAll(".btn.copy").forEach(b=>b.addEventListener("click",async()=>{const m=b.dataset.mail,c=b.querySelector(".copied");try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement("textarea");t.value=m;document.body.append(t);t.select();document.execCommand("copy");t.remove()}c.textContent="copied! talk soon";c.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>c.classList.remove("on"),2200)}));
+
+/* hello, fellow data person */
+console.log("%cHi, fellow data person 👋","font:600 16px Georgia,serif;color:#2f2d28;background:#eef27a;padding:4px 8px;border-radius:4px");
+console.log("%cSELECT name FROM candidates\nWHERE thinks_like_pm = TRUE\n  AND likes_puzzles = TRUE;\n\n→ 1 row: Chia\n\nSay hi: cjcwork1@gmail.com","font:13px/1.5 monospace;color:#4b4d50");

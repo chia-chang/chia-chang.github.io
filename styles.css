@@ -651,3 +651,8 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 .picon[data-g=data],#crumb[data-g=data]{--g:#7fa08a}.picon[data-g=product],#crumb[data-g=product]{--g:#c98d74}
 .picon[data-g]{background:color-mix(in srgb,var(--g) 18%,white);color:color-mix(in srgb,var(--g) 70%,#2f2d28)}
 #crumb[data-g]:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:7px;vertical-align:1px}
+
+/* 12-11 personal touches */
+.btn.copy{position:relative}
+.copied{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font:24px/1 "Nanum Pen Script",cursive;color:var(--hand);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.copied.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
