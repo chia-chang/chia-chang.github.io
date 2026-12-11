@@ -660,3 +660,10 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 .wrap{max-width:calc(1120px + 2*max(5vw,16px))}
 .doc{max-width:calc(820px + 2*max(5vw,16px))}
 @media(min-width:601px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* highlighter-stroke text selection (12-11): JS draws a marker stroke under selected text */
+.hlsel-on ::selection{background:transparent;color:inherit}
+.hlsel{position:fixed;inset:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply}
+.hlsel i{position:absolute;background:#c4eeb8;border-radius:3px 8px 4px 9px/50%;clip-path:polygon(0 12%,1.5% 2%,100% 0,99% 86%,98% 100%,1% 95%);filter:url(#rough)}
+@media(prefers-color-scheme:dark){.hlsel{mix-blend-mode:normal}.hlsel i{opacity:.35}}
+:root[data-theme=dark] .hlsel{mix-blend-mode:normal}:root[data-theme=dark] .hlsel i{opacity:.35}
+:root[data-theme=light] .hlsel{mix-blend-mode:multiply}:root[data-theme=light] .hlsel i{opacity:1}

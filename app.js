@@ -107,3 +107,13 @@ document.querySelectorAll(".btn.copy").forEach(b=>b.addEventListener("click",asy
 /* hello, fellow data person */
 console.log("%cHi, fellow data person 👋","font:600 16px Georgia,serif;color:#2f2d28;background:#eef27a;padding:4px 8px;border-radius:4px");
 console.log("%cSELECT name FROM candidates\nWHERE thinks_like_pm = TRUE\n  AND likes_puzzles = TRUE;\n\n→ 1 row: Chia\n\nSay hi: cjcwork1@gmail.com","font:13px/1.5 monospace;color:#4b4d50");
+
+/* highlighter-stroke text selection (12-11) */
+(()=>{const L=document.createElement("div");L.className="hlsel";L.setAttribute("aria-hidden","true");document.body.append(L);document.documentElement.classList.add("hlsel-on");
+let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+function rects(rg){const out=[],root=rg.commonAncestorContainer,w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT);let n;
+while(n=w.nextNode()){if(!rg.intersectsNode(n)||!n.data.trim())continue;const r=document.createRange();r.selectNodeContents(n);if(n===rg.startContainer)r.setStart(n,rg.startOffset);if(n===rg.endContainer)r.setEnd(n,rg.endOffset);out.push(...r.getClientRects())}return out}
+function draw(){L.textContent="";const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;const lines=[];
+for(const r of rects(s.getRangeAt(0))){if(r.width<2)continue;const l=lines.find(o=>Math.abs(o.t+o.h-r.bottom)<5);if(l){l.x0=Math.min(l.x0,r.left);l.x1=Math.max(l.x1,r.right);l.t=Math.min(l.t,r.top);l.h=Math.max(l.h,r.height)}else lines.push({t:r.top,h:r.height,x0:r.left,x1:r.right})}
+lines.forEach((o,i)=>{const e=document.createElement("i");const h=o.h*.6;e.style.cssText=`left:${o.x0-3}px;top:${o.t+o.h-h-o.h*.08}px;width:${o.x1-o.x0+6}px;height:${h}px;transform:rotate(${(i%2?-1:1)*.3}deg)`;L.append(e)})}
+document.addEventListener("selectionchange",q);addEventListener("scroll",q,true);addEventListener("resize",q)})();
