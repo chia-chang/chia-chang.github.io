@@ -124,6 +124,12 @@ const fill=()=>{back.innerHTML=BACKS[i]()};
 fill();
 window.addEventListener('load',()=>FRONTS.slice(1).forEach(([src])=>{new Image().src=src}));
 // Swap the hidden side halfway through each flip, so the side you turn to is already the next one.
+// Always come back to the front: when a project page opens (the home page is hidden then) or the page is restored
+// from the browser's back/forward cache, turn the card face-up again without animating, so nobody returns to a mirrored back.
+const reset=()=>{if(!btn.classList.contains('pb-flip'))return;const inn=btn.querySelector('.pb-in');inn.style.transition='none';
+  btn.classList.remove('pb-flip');btn.setAttribute('aria-pressed','false');void inn.offsetWidth;inn.style.transition='';i=(i+1)%BACKS.length;fill()};
+addEventListener('hashchange',()=>{if(/^#\/./.test(location.hash))reset()});
+addEventListener('pageshow',e=>{if(e.persisted)reset()});
 btn.addEventListener('click',()=>{
   if(btn.classList.contains('pb-flip')){
     btn.classList.remove('pb-flip');btn.setAttribute('aria-pressed','false');

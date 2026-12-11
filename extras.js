@@ -1,7 +1,7 @@
 /* Scroll animations (12-10). Each plays once, the first time it scrolls into view, and tells that project's point:
    1. No Traffic Alert: a small table re-sorts itself from A → Z to € at risk (rows copied from the synthetic dashboard).
    2. Pricing: the worked example picks its winner step by step.
-   3. Homepage COVID card: "15 min" counts down from 210.
+   (3. Homepage COVID countdown removed 12-11: mid-count screenshots read like a typo.)
    4. Polaroid musicals plot: axes draw, dots land one by one, then Hamilton gets circled and labelled.
    People who ask for reduced motion see the finished state straight away. */
 (function(){
@@ -43,14 +43,6 @@ function pricePick(){
 
 new MutationObserver(()=>{ntaSort();pricePick()}).observe(doc,{childList:true});
 ntaSort();pricePick();
-
-/* 3. COVID card countdown */
-const imp=document.querySelector('.card[data-id="covid"] .impact');
-if(imp&&!reduce&&imp.innerHTML.includes("15 min")){
-  imp.innerHTML=imp.innerHTML.replace("15 min",'<span class="cnt">210</span> min');
-  const c=imp.querySelector(".cnt");
-  once(imp,async()=>{await wait(500);const t0=performance.now(),D=1600;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);c.textContent=Math.round(210-195*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},.8);
-}
 
 /* 4. musicals plot: axes draw, the data dots land one by one, and only then is Hamilton circled and labelled */
 const pol=document.querySelector(".pb-pol");

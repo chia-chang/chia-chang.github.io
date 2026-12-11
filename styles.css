@@ -191,7 +191,11 @@ body.open main,body.open footer{display:none}
 .pb-pol:hover{transform:rotate(0) scale(1.02)}
 .pb-in{display:block;position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
 .pb-flip .pb-in{transform:rotateY(180deg)}
-.pb-face{display:block;position:absolute;inset:0;backface-visibility:hidden;border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.16);overflow:hidden}
+/* Belt and braces: whichever side is turned away is also visibility:hidden once the flip settles, so a browser that
+   ignores backface-visibility can never show the mirrored back at rest (front shows immediately on load). */
+.pb-pol:not(.pb-flip) .pb-back,.pb-flip .pb-face:not(.pb-back){visibility:hidden;transition:visibility 0s .7s}
+.pb-flip .pb-back,.pb-pol:not(.pb-flip) .pb-face:not(.pb-back){visibility:visible;transition:none}
+.pb-face{display:block;position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.16);overflow:hidden}
 .pb-face img{width:100%;height:100%;display:block}
 .pb-back{transform:rotateY(180deg);background:#ededed url(images/paper.jpg) center/cover;padding:9% 8% 7%;display:flex;flex-direction:column;text-align:left;container-type:inline-size;color:var(--pb-ink);line-height:1.2}
 .pb-back svg{display:block;width:100%;height:auto;flex:none;font-family:var(--pb-hand)}
@@ -628,7 +632,7 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 .pex.pk tr.x td:nth-child(2){text-decoration:line-through;font-weight:400}
 .pex.pk tr.hl td:nth-child(2){background-size:100% 100%;color:var(--ink)}
 .pex.pk .pex-r{opacity:0;transition:opacity .5s}.pex.pk .pex-r.sh{opacity:1}
-.cnt{font-variant-numeric:tabular-nums}
+
 .pex.pk tr.dim.off td:nth-child(2){color:#b3b1ab}
 /* card: no icon, bold title, one soft-colour price-tag label (12-09 pick) */
 .grid>.card:nth-child(4n+1){--cap:#7fa08a}.grid>.card:nth-child(4n+2){--cap:#7d98b8}.grid>.card:nth-child(4n+3){--cap:#c98d74}.grid>.card:nth-child(4n+4){--cap:#c4a24f}
