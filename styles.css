@@ -635,7 +635,7 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 
 .pex.pk tr.dim.off td:nth-child(2){color:#b3b1ab}
 /* card: no icon, bold title, one soft-colour price-tag label (12-09 pick) */
-.grid>.card:nth-child(4n+1){--cap:#7fa08a}.grid>.card:nth-child(4n+2){--cap:#7d98b8}.grid>.card:nth-child(4n+3){--cap:#c98d74}.grid>.card:nth-child(4n+4){--cap:#c4a24f}
+.card[data-g=data]{--cap:#7fa08a}.card[data-g=product]{--cap:#c98d74}
 .card .tags .tag.cap{background:color-mix(in srgb,var(--cap) 16%,white);border:0;color:color-mix(in srgb,var(--cap) 55%,#2f2d28);font-size:13px;font-weight:500;padding:5px 12px 5px 20px;border-radius:0 6px 6px 0;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%)}
 .card .ctx{margin-top:0}.card h3{font-weight:650}.card .impact{font-weight:500}
 .lines{margin:18px 0 10px;max-width:560px}.lines svg{display:block;width:100%;height:auto;overflow:visible}
@@ -646,3 +646,8 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 .ln-x{font:14px "IBM Plex Sans",system-ui,sans-serif;fill:var(--mute)}.ln-base{stroke:var(--line,#e5e2da);stroke-width:1.5}
 .ln-band{fill:var(--hl);opacity:.45}.ln-bandt{font-family:"Nanum Pen Script",cursive;font-size:24px;fill:var(--hand)}
 .ln-note{font-size:13px;color:var(--mute);margin:4px 0 0!important}
+
+/* group tints (12-11 pick C): yellow stays the only main accent; Data = sage, Product = apricot on card labels, project icon and crumb dot */
+.picon[data-g=data],#crumb[data-g=data]{--g:#7fa08a}.picon[data-g=product],#crumb[data-g=product]{--g:#c98d74}
+.picon[data-g]{background:color-mix(in srgb,var(--g) 18%,white);color:color-mix(in srgb,var(--g) 70%,#2f2d28)}
+#crumb[data-g]:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:7px;vertical-align:1px}

@@ -84,7 +84,7 @@ function pageHTML(p){
   ${next}<div class="ctas">${links}<button class="btn" data-back><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> All projects</button></div>`;
 }
 let homeY=0;history.scrollRestoration="manual";
-function render(id){const p=P.find(x=>x.id===id);if(!p)return false;if(!document.body.classList.contains("open"))homeY=scrollY;$("#doc").innerHTML=pageHTML(p);$("#crumb").textContent=GROUPS.find(g=>g[0]===p.g)[1];document.body.classList.add("open");scrollTo({top:0,behavior:"instant"});document.title=p.t+" · Chia Chang";return true}
+function render(id){const p=P.find(x=>x.id===id);if(!p)return false;if(!document.body.classList.contains("open"))homeY=scrollY;$("#doc").innerHTML=pageHTML(p);$("#crumb").textContent=GROUPS.find(g=>g[0]===p.g)[1];$("#crumb").dataset.g=p.g;document.body.classList.add("open");scrollTo({top:0,behavior:"instant"});document.title=p.t+" · Chia Chang";return true}
 function unrender(){if(!document.body.classList.contains("open"))return;document.body.classList.remove("open");document.title="Chia Chang";requestAnimationFrame(()=>scrollTo({top:homeY,behavior:"instant"}))}
 function route(){const m=location.hash.match(/^#\/(.+)/);if(!(m&&render(m[1])))unrender()}
 function open(id){location.hash="#/"+id}
