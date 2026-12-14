@@ -1,5 +1,6 @@
 {
 const ICON={
+ flower:'<circle cx="12.0" cy="5.1" r="2.3"/><circle cx="15.2" cy="7.4" r="2.3"/><circle cx="14.0" cy="11.3" r="2.3"/><circle cx="10.0" cy="11.3" r="2.3"/><circle cx="8.8" cy="7.4" r="2.3"/><circle cx="12" cy="8.5" r="1"/><path d="M12 13v8.5M12 18.5c1.8 0 3.3-1 3.8-2.6"/>',
  home:'<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',
  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
  pulse:'<path d="M2.5 12h4.5l2-5 4 10 2.2-5h6.3"/>',

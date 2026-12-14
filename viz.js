@@ -52,7 +52,7 @@ scratch:`${Array.from({length:14},(_,i)=>{const x=36+(i%5)*30+((i*13)%9),y=34+Ma
   ${[0,1,2,3,4].map(i=>C(326+i*34,96-i*18,8,{f:i<2?HL:BG,sw:1.4})).join("")}
   ${before(110,"14 loose lessons")}${after(400,"5 concept steps + badges")}`
 };
-const IMG={peeko:"images/peeko/cover.jpg"};
+const IMG={peeko:"images/peeko/cover.jpg",mrt:"images/mrt/cover.jpg"};
 
 /* SVG attributes can't hold var(); move colours into inline style */
 const fix=svg=>svg.querySelectorAll("[fill],[stroke]").forEach(el=>{["fill","stroke"].forEach(a=>{const v=el.getAttribute(a);if(v&&v.includes("var(")){el.style[a]=v;el.removeAttribute(a)}})});
