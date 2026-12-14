@@ -682,3 +682,8 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 .lucky{position:absolute;left:44px;bottom:-4%;font:26px/1 "Nanum Pen Script",cursive;color:var(--hand);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
 .lucky.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.d2.fly,.d3.grow path,.d1.twink,.d4.spin{animation:none!important}}
+/* card sketches (viz.js) */
+:root{--vz-ink:light-dark(#4b4d50,#c9c7c1);--vz-mu:light-dark(#b8b6b0,#5f5e5a);--vz-g:light-dark(#8a8882,#9b9893)}
+.card{--vz-hl:color-mix(in srgb,var(--cap) 45%,var(--card))}
+.cviz{padding:14px 18px 0}.cviz svg{display:block;width:100%;height:auto;aspect-ratio:520/150}
+.cviz img{display:block;width:100%;aspect-ratio:514/152;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
