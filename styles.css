@@ -687,3 +687,8 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 .card{--vz-hl:color-mix(in srgb,var(--cap) 45%,var(--card))}
 .cviz{padding:14px 18px 0}.cviz svg{display:block;width:100%;height:auto;aspect-ratio:520/150}
 .cviz img{display:block;width:100%;aspect-ratio:514/152;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+
+/* About balance: wider gutter, airier left, tighter right */
+@media(min-width:761px){.about{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:64px}}
+.about .bio{line-height:1.8}.about .bio+.bio{margin-top:16px}
+.values{gap:16px}.values h3{font-size:19px;margin-bottom:3px}
