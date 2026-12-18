@@ -35,7 +35,9 @@ const lb=document.createElement("div");lb.className="bt-lb";lb.setAttribute("rol
 lb.innerHTML=`<div class="bt-flip" tabindex="0" aria-label="Flip the strip"><div class="bt-in"><img class="bt-f" alt=""><div class="bt-b"><svg class="bt-g" viewBox="0 0 48 44" aria-hidden="true"></svg><p class="bt-d"></p><p class="bt-w"></p></div></div></div>`;
 document.body.append(lb);
 const f=lb.querySelector(".bt-f"),inn=lb.querySelector(".bt-in");
-const size=()=>{const r=f.naturalWidth/f.naturalHeight||.4;let h=Math.min(innerHeight*.74,640);if(h*r>innerWidth*.86)h=innerWidth*.86/r;inn.style.height=h+"px";inn.style.width=h*r+"px"};
+const size=()=>{const r=f.naturalWidth/f.naturalHeight||.4;let h=Math.min(innerHeight*.74,640);if(h*r>innerWidth*.86)h=innerWidth*.86/r;inn.style.height=h+"px";inn.style.width=h*r+"px";fit()};
+/* back text never pokes out: shrink a line only if it is wider than the card */
+const fit=()=>{const bk=lb.querySelector(".bt-b"),cs=getComputedStyle(bk),max=bk.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);bk.querySelectorAll("p").forEach(p=>{p.style.fontSize="";let s=parseFloat(getComputedStyle(p).fontSize);while(p.scrollWidth>max&&s>12){s-=.5;p.style.fontSize=s+"px"}})};
 const openLb=c=>{const im=c.querySelector("img");f.src=im.src;f.alt=im.alt;lb.querySelector(".bt-d").textContent=c.dataset.d;lb.querySelector(".bt-w").textContent=c.dataset.w.split(";").join("\n");
   lb.querySelector(".bt-g").innerHTML=G[c.dataset.g]||"";lb.classList.remove("flipped");
   f.complete?size():f.onload=size;lb.classList.add("on");lb.querySelector(".bt-flip").focus({preventScroll:true})};
