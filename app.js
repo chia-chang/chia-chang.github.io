@@ -76,6 +76,7 @@ function pageHTML(p){
   <h3 class="t" id="pt">${esc(p.t)}</h3>
   ${pair?`<div class="lensseg"><span class="hand">same project, two perspectives:</span><div class="segs">${[["data","Data perspective"],["product","Product perspective"]].map(([g,l])=>g===p.g?`<span class="seg on" aria-current="page">${l}</span>`:`<button class="seg" data-go="${pair.id}">${l}</button>`).join("")}</div></div>`:""}
   <p class="sub">${esc(p.sum)}</p>
+  ${p.role?`<p class="role">${p.role.map(x=>`<span>${esc(x)}</span>`).join("")}</p>`:""}
   <div class="tags hl">${p.hi.map(tg).join("")}</div>
   <div class="meta">
     ${p.type.length?`<div><span>Type</span>${p.type.map(esc).join(" · ")}</div>`:""}
@@ -96,11 +97,6 @@ $("#groups").addEventListener("click",e=>{const c=e.target.closest(".card");if(c
 $("#doc").addEventListener("click",e=>{const y=e.target.closest(".yt-play");if(y){y.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" title="Demo video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}const b=e.target.closest("[data-go]");if(b){open(b.dataset.go);return}if(e.target.closest("[data-back]"))close()});
 $("#back").addEventListener("click",close);
 route();
-
-/* typewriter name */
-const h=$("#name"),name="Hi, I'm Chia.";
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){h.textContent=name}
-else{let j=0;const t=setInterval(()=>{j++;h.innerHTML=esc(name.slice(0,j))+'<span class="caret"></span>';if(j>=name.length)clearInterval(t)},110)}
 }
 
 /* copy email */
