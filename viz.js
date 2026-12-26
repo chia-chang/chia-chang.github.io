@@ -41,18 +41,13 @@ price:`${tag(40,14,.85,{rot:-12,st:MU})}${tag(56,38,.85,{rot:6,st:MU})}${tag(36,
 covidp:`${["Outbreaks","Resources","Policy"].map((t,i)=>`${R(40+i*150,22,135,96,{f:BG})}${T(52+i*150,42,t,{s:18})}${L(`M${52+i*150} 50 h110`,{st:MU})}
   ${i==0?L("M52 106 l20 -14 l20 6 l20 -26 l20 10 l20 -8",{st:AC,sw:2.2}):i==1?[0,1,2].map(k=>L(`M${202+k*30} 108 v-${[30,44,22][k]}`,{st:HL,sw:14})).join(""):L("M352 68 h100 M352 82 h70 M352 96 h90",{st:MU})}`).join("")}
   ${T(260,142,"3 tiers, built around what each org decides",{a:"middle",s:18})}`,
-pod:`${R(120,12,280,96,{f:BG,r:14})}
-  <svg x="134" y="24" width="72" height="72" viewBox="130 35 350 350"><image href="images/pod/ig-ep40.jpg" width="1400" height="420"/><rect x="228" y="106" width="154" height="48" fill="#fff"/></svg>${R(134,24,72,72,{r:6,st:MU,sw:1})}
-  ${T(222,46,"資安解壓縮",{s:20})}${T(222,66,"瀏覽器擴充套件",{s:15,f:GR})}
-  ${L("M222 80 h150",{st:MU,sw:3})}${L("M222 80 h70",{st:AC,sw:3})}${L("M386 74 l9 6 l-9 6 Z",{f:INK})}
-  ${T(260,136,"Top 1.5% globally · 54 episodes",{a:"middle"})}`,
 scratch:`${Array.from({length:14},(_,i)=>{const x=36+(i%5)*30+((i*13)%9),y=34+Math.floor(i/5)*30+((i*7)%8);return R(x,y,22,20,{st:MU,r:3,f:BG,tr:`rotate(${(i*23)%30-15} ${x+11} ${y+10})`})}).join("")}
   ${AR(205,76,290,76)}
   ${[0,1,2,3,4].map(i=>L(`M${312+i*34} ${118-i*18} h28 v-18`,{sw:2})).join("")}
   ${[0,1,2,3,4].map(i=>C(326+i*34,96-i*18,8,{f:i<2?HL:BG,sw:1.4})).join("")}
   ${before(110,"14 loose lessons")}${after(400,"5 concept steps + badges")}`
 };
-const IMG={peeko:"images/peeko/cover.jpg",mrt:"images/mrt/cover.jpg"};
+const IMG={pod:"images/pod/cover.jpg",peeko:"images/peeko/cover.jpg",mrt:"images/mrt/cover.jpg"};
 
 /* SVG attributes can't hold var(); move colours into inline style */
 const fix=svg=>svg.querySelectorAll("[fill],[stroke]").forEach(el=>{["fill","stroke"].forEach(a=>{const v=el.getAttribute(a);if(v&&v.includes("var(")){el.style[a]=v;el.removeAttribute(a)}})});
