@@ -17,15 +17,6 @@ const tag=(x,y,s,o={})=>`<g transform="translate(${x} ${y}) rotate(${o.rot||0}) 
 const before=(x,t)=>T(x,140,t,{a:"middle",f:GR}),after=(x,t)=>T(x,140,t,{a:"middle"});
 
 const SVG={
-covid:`${R(40,40,86,64,{st:MU,tr:"rotate(-6 83 72)"})}${R(52,30,86,64,{st:MU,f:BG,tr:"rotate(4 95 62)"})}${lines(64,44,5,64)}
-  ${R(70,48,86,64,{st:MU,f:BG,tr:"rotate(-2 113 80)"})}${lines(80,62,5,62)}${C(150,38,15)}${L("M150 29 v9 l7 5")}
-  ${AR(190,76,300,76)}
-  ${R(330,26,150,96,{f:BG})}${HLR(344,36,60,12)}${L("M346 106 L376 80 L404 90 L432 58 L466 66",{sw:2.4,st:AC})}${C(478,28,13)}${L("M478 20 v8")}
-  ${before(100,"3–4 hrs by hand")}${after(405,"15 min, automated")}`,
-nta:`${Array.from({length:7},(_,i)=>L(`M50 ${30+i*14} h${[96,70,88,60,92,78,84][i]}`,{st:MU,sw:5})).join("")}
-  ${AR(190,76,300,76)}
-  ${HLR(330,34,150,22)}${[0,1,2,3].map(i=>L(`M336 ${45+i*24} h${[130,92,60,34][i]}`,{st:i?GR:AC,sw:8})).join("")}
-  ${before(100,"weekly list nobody read")}${after(405,"ranked by € at risk")}`,
 superhost:`${L("M60 122 H470",{st:MU})}${L("M60 122 V24",{st:MU})}
   <path d="M60 92 C130 88 190 80 260 72 L260 104 C190 104 130 106 60 106 Z" fill="${HL}"/>
   ${L("M60 92 C130 88 190 80 260 72 S380 50 470 34",{sw:2.6,st:AC})}${L("M60 106 C150 104 220 104 260 104 S400 96 470 88",{st:GR,sw:2.6})}
@@ -38,11 +29,8 @@ price:`${tag(40,14,.85,{rot:-12,st:MU})}${tag(56,38,.85,{rot:6,st:MU})}${tag(36,
   ${AR(258,76,320,76,6)}
   ${tag(345,40,1.6,{inner:`<rect x="24" y="9" width="40" height="18" fill="${HL}" transform="skewX(-8)"/>${L("M30 19 l6 6 l12 -13",{sw:2,st:AC})}`})}
   ${T(80,142,"4 offer prices",{a:"middle",s:18,f:GR})}${T(222,140,"priority rules",{a:"middle",s:18,f:GR})}${after(415,"1 price per SKU")}`,
-covidp:`${["Outbreaks","Resources","Policy"].map((t,i)=>`${R(40+i*150,22,135,96,{f:BG})}${T(52+i*150,42,t,{s:18})}${L(`M${52+i*150} 50 h110`,{st:MU})}
-  ${i==0?L("M52 106 l20 -14 l20 6 l20 -26 l20 10 l20 -8",{st:AC,sw:2.2}):i==1?[0,1,2].map(k=>L(`M${202+k*30} 108 v-${[30,44,22][k]}`,{st:HL,sw:14})).join(""):L("M352 68 h100 M352 82 h70 M352 96 h90",{st:MU})}`).join("")}
-  ${T(260,142,"3 tiers, built around what each org decides",{a:"middle",s:18})}`,
 };
-const IMG={scratch:"images/scratch/cover.jpg",pod:"images/pod/cover.jpg",peeko:"images/peeko/cover.jpg",mrt:"images/mrt/cover.jpg"};
+const IMG={covid:"images/covid/cover.jpg",covidp:"images/covid/cover-product.jpg",nta:"images/nta/cover.jpg",scratch:"images/scratch/cover.jpg",pod:"images/pod/cover.jpg",peeko:"images/peeko/cover.jpg",mrt:"images/mrt/cover.jpg"};
 
 /* SVG attributes can't hold var(); move colours into inline style */
 const fix=svg=>svg.querySelectorAll("[fill],[stroke]").forEach(el=>{["fill","stroke"].forEach(a=>{const v=el.getAttribute(a);if(v&&v.includes("var(")){el.style[a]=v;el.removeAttribute(a)}})});
