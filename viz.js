@@ -24,13 +24,8 @@ superhost:`${L("M60 122 H470",{st:MU})}${L("M60 122 V24",{st:MU})}
   ${C(470,34,4,{f:AC,st:AC})}${C(470,88,4,{f:GR,st:GR})}
   ${T(462,28,"Superhosts",{a:"end",s:18})}${T(462,80,"others",{a:"end",s:18,f:GR})}${T(272,18,"got the badge",{s:17})}
   ${T(70,140,"already ahead before the badge",{s:18})}${L("M140 126 Q150 112 160 100",{st:MU})}`,
-price:`${tag(40,14,.85,{rot:-12,st:MU})}${tag(56,38,.85,{rot:6,st:MU})}${tag(36,62,.85,{rot:-4,st:MU})}${tag(60,84,.85,{rot:10,st:MU})}
-  ${L("M175 30 L245 30 L222 72 V110 L198 98 V72 Z",{f:BG})}${L("M188 44 h44 M196 58 h28",{st:MU})}
-  ${AR(258,76,320,76,6)}
-  ${tag(345,40,1.6,{inner:`<rect x="24" y="9" width="40" height="18" fill="${HL}" transform="skewX(-8)"/>${L("M30 19 l6 6 l12 -13",{sw:2,st:AC})}`})}
-  ${T(80,142,"4 offer prices",{a:"middle",s:18,f:GR})}${T(222,140,"priority rules",{a:"middle",s:18,f:GR})}${after(415,"1 price per SKU")}`,
 };
-const IMG={covid:"images/covid/cover.jpg",covidp:"images/covid/cover-product.jpg",nta:"images/nta/cover.jpg",scratch:"images/scratch/cover.jpg",pod:"images/pod/cover.jpg",peeko:"images/peeko/cover.jpg",mrt:"images/mrt/cover.jpg"};
+const IMG={price:"images/price/cover.jpg",covid:"images/covid/cover.jpg",covidp:"images/covid/cover-product.jpg",nta:"images/nta/cover.jpg",scratch:"images/scratch/cover.jpg",pod:"images/pod/cover.jpg",peeko:"images/peeko/cover.jpg",mrt:"images/mrt/cover.jpg"};
 
 /* SVG attributes can't hold var(); move colours into inline style */
 const fix=svg=>svg.querySelectorAll("[fill],[stroke]").forEach(el=>{["fill","stroke"].forEach(a=>{const v=el.getAttribute(a);if(v&&v.includes("var(")){el.style[a]=v;el.removeAttribute(a)}})});
