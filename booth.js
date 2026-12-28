@@ -5,14 +5,17 @@
 const mq=matchMedia("(max-width:600px)");
 const lay=b=>{
   const cards=[...b.querySelectorAll(".bt-card")],n=cards.length,cur=+(b.dataset.cur||0);
-  if(mq.matches){cards.forEach(c=>{c.style.transform="";c.style.zIndex="";c.classList.remove("front")});return}
+  if(mq.matches){cards.forEach(c=>{c.style.transform="";c.style.zIndex="";c.style.opacity="";c.style.pointerEvents="";c.classList.remove("front")});return}
   const w=cards.map(c=>c.querySelector("img").offsetWidth||140);
   cards.forEach((c,i)=>{
     let d=((i-cur)%n+n)%n;if(d>n/2)d-=n;
-    const a=Math.abs(d),s=a?(a>1?.6:.8):1,sign=Math.sign(d);
-    let x=0;for(let k=1;k<=a;k++){const j=(cur+sign*k+n)%n,p=(cur+sign*(k-1)+n)%n;x+=(w[p]*(k-1?.8:1)+w[j]*(k>1?.6:.8))/2+34}
-    c.style.transform=`translateX(-50%) translateX(${sign*x}px) translateY(${a?a*26:0}px) rotateY(${-sign*a*24}deg) scale(${s})`;
-    c.style.zIndex=10-a;c.classList.toggle("front",!a);c.setAttribute("aria-label",a?"Bring this strip to the front":"Open this strip");
+    /* tidy arc: at most 2 on each side (balanced), gentle shrink and tilt so faces stay readable;
+       anything further away waits hidden behind the front strip */
+    const SC=[1,.88,.77],a=Math.abs(d),far=a>2,s=SC[Math.min(a,2)],sign=Math.sign(d);
+    let x=0;for(let k=1;k<=Math.min(a,2);k++){const j=(cur+sign*k+n)%n,p=(cur+sign*(k-1)+n)%n;x+=(w[p]*SC[k-1]+w[j]*SC[k])/2+26}
+    c.style.transform=far?`translateX(-50%) scale(.7)`:`translateX(-50%) translateX(${sign*x}px) translateY(${a*12}px) rotateY(${-sign*a*12}deg) scale(${s})`;
+    c.style.opacity=far?0:1;c.style.pointerEvents=far?"none":"";
+    c.style.zIndex=far?0:10-a;c.classList.toggle("front",!a);c.setAttribute("aria-label",a?"Bring this strip to the front":"Open this strip");
   });
 };
 const init=b=>{if(b.dataset.ready)return;b.dataset.ready=1;b.dataset.cur=0;
