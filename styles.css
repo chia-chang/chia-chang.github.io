@@ -695,3 +695,8 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 .role span:first-child{color:var(--ink);font-weight:600}
 .role span{display:inline-block}
 .role span:not(:last-child)::after{content:"·";margin:0 .5em;color:var(--mute);font-weight:400}
+
+/* project page bottom: back to all, or straight on to the next project */
+.pnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.pnav .ar{flex:none;transition:transform .2s}.pnav .nx:hover .ar{transform:translateX(3px)}
+@media(max-width:600px){.pnav .nx{order:-1;width:100%;justify-content:space-between}}
