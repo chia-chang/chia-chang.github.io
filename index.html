@@ -66,8 +66,18 @@
 </main>
 
 <footer id="contact"><div class="wrap foot">
-  <div><h2>Building something where data meets product? Let's talk.</h2><p class="note" style="margin:10px 0 0">Based in the US · no visa sponsorship needed</p></div>
-  <div class="ctas"><a class="btn main" href="mailto:cjcwork1@gmail.com">Email me</a><button class="btn copy" type="button" data-mail="cjcwork1@gmail.com">Copy email<span class="copied" aria-live="polite"></span></button><a class="btn" href="https://github.com/chia-chang">GitHub ↗</a></div>
+  <div><h2>Building something where data meets product? Let's talk.</h2><p class="note" style="margin:10px 0 0">Based in the US · no visa sponsorship needed</p>
+    <button class="copy" type="button" data-mail="cjcwork1@gmail.com" aria-label="Copy my email, cjcwork1@gmail.com">cjcwork1@gmail.com <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.2"/></svg><span class="copied" aria-live="polite"></span></button></div>
+  <div class="ctas"><a class="btn main" href="mailto:cjcwork1@gmail.com">Email me</a><button class="btn ln-open" type="button" aria-expanded="false" aria-controls="lnote">Leave a note</button><a class="btn" href="https://github.com/chia-chang">GitHub ↗</a></div>
+  <form class="lnote" id="lnote">
+    <label class="hand" for="ln-msg">or leave me a note</label>
+    <textarea id="ln-msg" name="message" rows="1" maxlength="1500" required placeholder="A question, a thought, or just hi"></textarea>
+    <input type="text" name="name" maxlength="80" autocomplete="name" aria-label="Your name (optional)" placeholder="Name (optional)">
+    <input type="email" name="email" autocomplete="email" aria-label="Your email, if you'd like a reply (optional)" placeholder="Email (optional)">
+    <input type="checkbox" name="botcheck" class="ln-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Send</button>
+    <p class="ln-err" role="alert"></p>
+  </form>
 </div></footer>
 
 <div class="page" id="page" aria-labelledby="pt" tabindex="-1">

@@ -103,7 +103,18 @@ route();
 }
 
 /* copy email */
-document.querySelectorAll(".btn.copy").forEach(b=>b.addEventListener("click",async()=>{const m=b.dataset.mail,c=b.querySelector(".copied");try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement("textarea");t.value=m;document.body.append(t);t.select();document.execCommand("copy");t.remove()}c.textContent="copied! talk soon";c.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>c.classList.remove("on"),2200)}));
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{const m=b.dataset.mail,c=b.querySelector(".copied");try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement("textarea");t.value=m;document.body.append(t);t.select();document.execCommand("copy");t.remove()}c.textContent="copied! talk soon";c.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>c.classList.remove("on"),2200)}));
+
+/* leave me a note: Web3Forms emails it to me. The access key is public by design. */
+(()=>{const KEY="e43d8e36-3d44-43b9-ac70-828c7c3c77aa",f=document.getElementById("lnote");if(!f)return;
+const m=f.message,grow=()=>{m.style.height="auto";m.style.height=Math.min(m.scrollHeight+2,190)+"px"};m.addEventListener("input",grow);
+const o=document.querySelector(".ln-open");o.addEventListener("click",()=>{const s=f.classList.toggle("show");o.setAttribute("aria-expanded",s);if(s){f.scrollIntoView({block:"nearest",behavior:"smooth"});if(f.message)m.focus({preventScroll:true})}});
+f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector("button"),err=f.querySelector(".ln-err"),d=new FormData(f),msg=d.get("message").trim(),who=d.get("name").trim();err.textContent="";if(!msg){f.message.focus();return}
+const body={access_key:KEY,subject:who?`New note from ${who}`:"New note from your portfolio",from_name:who||"Portfolio note",message:msg};if(who)body.name=who;if(d.get("email"))body.email=d.get("email");if(d.get("botcheck"))body.botcheck=true;
+b.disabled=true;b.textContent="Sending…";
+try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});if(!r.ok||!(await r.json()).success)throw 0;
+f.innerHTML='<p class="ln-ok hand" role="status" tabindex="-1">got it, thank you!</p>';f.firstChild.focus({preventScroll:true})}
+catch(x){err.textContent="That didn't send. Please try again, or use the Email me button.";b.disabled=false;b.textContent="Send"}})})();
 
 /* hello, fellow data person */
 console.log("%cHi, fellow data person 👋","font:600 16px Georgia,serif;color:#2f2d28;background:#eef27a;padding:4px 8px;border-radius:4px");

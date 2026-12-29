@@ -651,9 +651,9 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 #crumb[data-g]:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:7px;vertical-align:1px}
 
 /* 12-11 personal touches */
-.btn.copy{position:relative}
-.copied{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font:24px/1 "Nanum Pen Script",cursive;color:var(--hand);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
-.copied.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.copy{position:relative;display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 0;border:0;background:none;font:13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:var(--mute)}.copy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}.copy:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.copied{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-4px,-50%);white-space:nowrap;font:24px/1 "Nanum Pen Script",cursive;color:light-dark(var(--hand),#c9c7c1);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.copied.on{opacity:1;transform:translate(0,-50%)}
 /* 12-11 layout: side padding outside the content width (content no longer shrinks on big screens); cards 2 columns */
 .wrap{max-width:calc(1120px + 2*max(5vw,16px))}
 .doc{max-width:calc(820px + 2*max(5vw,16px))}
@@ -700,3 +700,23 @@ a:active,button:active,summary:active,label:active,[role=link]:active,[role=butt
 .pnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
 .pnav .ar{flex:none;transition:transform .2s}.pnav .nx:hover .ar{transform:translateX(3px)}
 @media(max-width:600px){.pnav .nx{order:-1;width:100%;justify-content:space-between}}
+
+/* footer: leave me a note */
+.lnote{display:grid;gap:10px;align-items:start}
+.lnote label{font-size:29px;line-height:1;color:light-dark(var(--hand),#c9c7c1)}
+.lnote textarea,.lnote input:not(.ln-hp){box-sizing:border-box;width:100%;min-width:0;height:46px;font:16px/24px "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:23px;padding:10px 18px}
+.lnote textarea{resize:none;display:block;overflow-y:auto}
+.lnote ::placeholder{color:var(--mute);opacity:1}
+.lnote textarea:focus,.lnote input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.lnote .btn{justify-content:center;height:46px}
+.ln-hp{display:none}
+.ln-err{margin:0;font-size:14px;grid-column:1/-1}.ln-err:empty{display:none}
+.ln-ok{margin:0;font-size:34px;line-height:1.1;color:light-dark(var(--hand),#c9c7c1);outline:0}
+/* opens from the "Leave a note" button, one row under the footer line */
+.lnote{display:none;flex:1 0 100%;grid-template-columns:minmax(0,1fr) 190px 210px auto;margin-top:12px}
+.foot .ctas{margin-top:4px}
+@media(min-width:1080px){.foot{display:grid;grid-template-columns:1fr auto}.foot .ctas{margin-top:0}.lnote{grid-column:1/-1}}
+@media(max-width:480px){.foot .ctas{gap:8px}.foot .ctas .btn{padding:0 13px;font-size:15.5px}}
+.lnote.show{display:grid}.lnote label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lnote:has(.ln-ok){display:block}
+@media(max-width:800px){.lnote{grid-template-columns:1fr 1fr}.lnote textarea{grid-column:1/-1}.lnote .btn{justify-self:start}}
